@@ -50,4 +50,4 @@ The cook only ever sees the score of the response it actually picked. We, as eva
 
 ---
 
-Prev: [1. Setting the Kitchen, and Why Memory Is Easy to Fake](/blog/returning-partners/setting-the-kitchen/)
+Prev: [1. Setting the Kitchen, and Why Memory Is Easy to Fake](/blog/returning-partners/setting-the-kitchen/) &middot; Next: [3. The Single-Decision Test: 200 vs. 60](/blog/returning-partners/single-decision-test/)
