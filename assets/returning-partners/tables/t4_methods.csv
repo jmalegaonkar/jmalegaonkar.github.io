@@ -1,0 +1,103 @@
+panel,group,source,stream,seed,b_stint,a_first_return,a_bar,steps_to_a_bar,a_end_of_return,b_after_b,b_end_of_return,b_drop,b_acquired,b_at_bar_before_met
+"Compatible: simple (0, 7)",clear,section 95,0_7_0,0,3e7,178.125,140.0,0,179.297,170.547,166.562,3.984,True,True
+"Compatible: simple (0, 7)",clear,section 95,0_7_0,1,3e7,177.109,140.0,0,178.047,169.922,160.156,9.766,True,True
+"Compatible: simple (0, 7)",clear,section 95,0_7_0,2,3e7,168.906,140.0,0,177.422,171.094,169.219,1.875,True,True
+"Compatible: simple (0, 7)",clear,section 95,7_0_7,0,3e7,168.594,136.64,0,173.594,177.891,177.344,0.547,True,True
+"Compatible: simple (0, 7)",clear,section 95,7_0_7,1,3e7,163.75,136.64,0,174.297,177.656,174.531,3.125,True,True
+"Compatible: simple (0, 7)",clear,section 95,7_0_7,2,3e7,169.141,136.64,0,173.984,178.125,176.562,1.562,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,0_7_0,0,3e7,168.906,140.0,0,178.516,168.75,163.594,5.156,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,0_7_0,1,3e7,167.422,140.0,0,177.109,167.969,167.891,0.078,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,0_7_0,2,3e7,166.641,140.0,0,176.562,167.891,167.656,0.234,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,7_0_7,0,3e7,165.469,136.64,0,168.359,174.531,167.891,6.641,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,7_0_7,1,3e7,167.812,136.64,0,169.141,174.062,168.672,5.391,True,True
+"Compatible: simple (0, 7)",vtrace95,section 95,7_0_7,2,3e7,166.875,136.64,0,169.844,175.625,168.281,7.344,True,True
+"Compatible: simple (0, 7)",ewc,section 97,0_7_0,0,3e7,170.234,140.0,0,173.75,167.031,165.625,1.406,True,True
+"Compatible: simple (0, 7)",ewc,section 97,0_7_0,1,3e7,168.75,140.0,0,175.078,166.562,167.266,-0.703,True,True
+"Compatible: simple (0, 7)",ewc,section 97,0_7_0,2,3e7,168.906,140.0,0,176.094,167.344,168.594,-1.25,True,True
+"Compatible: simple (0, 7)",ewc,section 97,7_0_7,0,3e7,168.594,136.64,0,173.047,175.859,174.766,1.094,True,True
+"Compatible: simple (0, 7)",ewc,section 97,7_0_7,1,3e7,167.188,136.64,0,167.188,174.062,167.5,6.562,True,True
+"Compatible: simple (0, 7)",ewc,section 97,7_0_7,2,3e7,168.125,136.64,0,169.531,176.875,173.906,2.969,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),0_7_0,0,3e7,166.094,140.0,0,176.953,167.969,168.438,-0.469,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),0_7_0,1,3e7,166.172,140.0,0,178.203,169.297,169.219,0.078,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),0_7_0,2,3e7,167.109,140.0,0,177.578,168.75,167.188,1.562,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),7_0_7,0,3e7,169.375,136.64,0,169.844,177.344,171.406,5.938,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),7_0_7,1,3e7,168.672,136.64,0,167.891,175.859,165.703,10.156,True,True
+"Compatible: simple (0, 7)",vtrace97,section 97 (deterministic),7_0_7,2,3e7,152.5,136.64,0,169.453,177.734,176.094,1.641,True,True
+"Graded: wide (3, 4)",clear,section 95,3_4_3,0,3e7,175.938,159.36,0,178.516,178.984,178.906,0.078,True,False
+"Graded: wide (3, 4)",clear,section 95,3_4_3,1,3e7,174.844,159.36,0,178.594,178.281,178.281,0.0,True,True
+"Graded: wide (3, 4)",clear,section 95,3_4_3,2,3e7,175.469,159.36,0,179.688,180.391,180.312,0.078,True,False
+"Graded: wide (3, 4)",clear,section 95,4_3_4,0,3e7,177.812,176.8,0,179.766,178.047,175.469,2.578,True,True
+"Graded: wide (3, 4)",clear,section 95,4_3_4,1,3e7,185.938,176.8,0,201.719,206.641,200.703,5.938,True,True
+"Graded: wide (3, 4)",clear,section 95,4_3_4,2,3e7,177.734,176.8,0,180.547,176.953,175.469,1.484,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,3_4_3,0,3e7,170.625,159.36,0,183.75,185.781,182.422,3.359,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,3_4_3,1,3e7,165.312,159.36,0,181.406,197.031,179.688,17.344,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,3_4_3,2,3e7,173.984,159.36,0,180.0,181.094,179.297,1.797,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,4_3_4,0,3e7,178.203,176.8,0,189.453,181.641,169.531,12.109,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,4_3_4,1,3e7,158.594,176.8,557056,186.016,198.594,170.078,28.516,True,True
+"Graded: wide (3, 4)",vtrace95,section 95,4_3_4,2,3e7,166.016,176.8,622592,195.156,197.5,192.266,5.234,True,True
+"Graded: wide (3, 4)",ewc,section 97,3_4_3,0,3e7,171.328,159.36,0,180.547,188.125,180.938,7.188,True,True
+"Graded: wide (3, 4)",ewc,section 97,3_4_3,1,3e7,169.531,159.36,0,183.047,182.109,180.859,1.25,True,True
+"Graded: wide (3, 4)",ewc,section 97,3_4_3,2,3e7,174.844,159.36,0,180.0,179.453,179.141,0.312,True,True
+"Graded: wide (3, 4)",ewc,section 97,4_3_4,0,3e7,180.0,176.8,0,189.922,177.734,166.172,11.562,True,True
+"Graded: wide (3, 4)",ewc,section 97,4_3_4,1,3e7,188.125,176.8,0,192.734,196.25,188.672,7.578,True,True
+"Graded: wide (3, 4)",ewc,section 97,4_3_4,2,3e7,186.562,176.8,0,192.5,195.0,183.672,11.328,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),3_4_3,0,3e7,170.391,159.36,0,181.25,194.531,178.672,15.859,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),3_4_3,1,3e7,166.328,159.36,0,181.484,186.875,178.984,7.891,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),3_4_3,2,3e7,173.516,159.36,0,180.156,182.422,178.672,3.75,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),4_3_4,0,3e7,178.984,176.8,0,190.391,177.344,158.984,18.359,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),4_3_4,1,3e7,182.656,176.8,0,192.344,198.203,183.828,14.375,True,True
+"Graded: wide (3, 4)",vtrace97,section 97 (deterministic),4_3_4,2,3e7,166.406,176.8,327680,195.234,195.781,183.438,12.344,True,True
+"Conflicting: wide (0, 4)",clear,section 86,0_4_0,0,3e7,-158.438,178.72,1212416,207.656,183.359,-175.469,358.828,True,False
+"Conflicting: wide (0, 4)",clear,section 86,0_4_0,1,3e7,-156.406,178.72,1605632,205.0,189.141,-189.141,378.281,True,False
+"Conflicting: wide (0, 4)",clear,section 86,0_4_0,2,3e7,-134.297,178.72,2359296,205.547,187.266,-207.656,394.922,True,False
+"Conflicting: wide (0, 4)",clear,section 86,4_0_4,0,3e7,-180.312,176.8,6258688,181.172,181.328,-154.688,336.016,True,False
+"Conflicting: wide (0, 4)",clear,section 86,4_0_4,1,3e7,-125.0,176.8,983040,208.516,180.156,-121.562,301.719,True,False
+"Conflicting: wide (0, 4)",clear,section 86,4_0_4,2,3e7,-157.266,176.8,3964928,180.703,182.656,-166.016,348.672,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,0_4_0,0,3e7,-174.844,178.72,7536640,207.5,194.375,-209.453,403.828,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,0_4_0,1,3e7,-150.391,178.72,4685824,196.797,187.266,-197.344,384.609,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,0_4_0,2,3e7,-158.203,178.72,5537792,198.359,194.453,-198.672,393.125,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,4_0_4,0,3e7,-208.359,176.8,3964928,210.156,196.875,-133.828,330.703,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,4_0_4,1,3e7,-200.859,176.8,4128768,190.938,196.016,-136.25,332.266,True,False
+"Conflicting: wide (0, 4)",vtrace95,section 86,4_0_4,2,3e7,-187.812,176.8,4751360,194.219,194.609,-150.156,344.766,True,False
+"Conflicting: wide (0, 4)",ewc,section 97,0_4_0,0,3e7,-133.75,178.72,12910592,175.547,193.125,-149.609,342.734,True,False
+"Conflicting: wide (0, 4)",ewc,section 97,0_4_0,1,3e7,-124.219,178.72,2555904,196.094,193.359,-187.109,380.469,True,False
+"Conflicting: wide (0, 4)",ewc,section 97,0_4_0,2,3e7,-145.625,178.72,1703936,196.953,189.141,-190.0,379.141,True,False
+"Conflicting: wide (0, 4)",ewc,section 97,4_0_4,0,3e7,-147.188,176.8,3342336,186.484,173.203,-137.578,310.781,False,False
+"Conflicting: wide (0, 4)",ewc,section 97,4_0_4,1,3e7,-194.141,176.8,1703936,191.562,195.625,-159.141,354.766,True,False
+"Conflicting: wide (0, 4)",ewc,section 97,4_0_4,2,3e7,-167.812,176.8,1671168,192.109,174.062,-152.266,326.328,False,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),0_4_0,0,3e7,-162.812,178.72,4587520,215.234,190.781,-212.969,403.75,True,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),0_4_0,1,3e7,-149.453,178.72,5570560,197.344,196.484,-201.953,398.438,True,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),0_4_0,2,3e7,-160.859,178.72,7405568,198.359,195.625,-192.656,388.281,True,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),4_0_4,0,3e7,-187.031,176.8,3670016,197.578,176.016,-170.625,346.641,False,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),4_0_4,1,3e7,-198.672,176.8,3604480,192.578,194.609,-153.906,348.516,True,False
+"Conflicting: wide (0, 4)",vtrace97,section 97 (deterministic),4_0_4,2,3e7,-189.453,176.8,8192000,192.188,197.734,-150.234,347.969,True,False
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),1_9_1,0,3e7,159.297,158.4,0,192.031,197.188,176.484,20.703,True,True
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),1_9_1,1,3e7,150.156,158.4,327680,191.719,197.5,183.984,13.516,True,True
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),1_9_1,2,3e7,117.188,158.4,327680,198.359,198.281,184.062,14.219,True,True
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),9_1_9,0,3e7,153.125,157.12,327680,193.594,192.5,5.625,186.875,True,False
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),9_1_9,1,3e7,161.094,157.12,0,207.344,194.219,146.562,47.656,True,False
+"Fresh pair: wide (1, 9)",vtrace98,section 98 (deterministic; first stints differ),9_1_9,2,3e7,162.812,157.12,0,184.609,170.625,37.031,133.594,True,False
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),1_9_1,0,3e7,140.469,158.4,327680,191.797,196.641,187.969,8.672,True,True
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),1_9_1,1,3e7,166.562,158.4,0,188.672,196.016,179.922,16.094,True,True
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),1_9_1,2,3e7,150.781,158.4,327680,191.484,195.859,171.797,24.062,True,True
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),9_1_9,0,3e7,185.859,157.12,0,204.766,201.875,164.844,37.031,True,False
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),9_1_9,1,3e7,159.922,157.12,0,180.391,172.422,128.125,44.297,True,False
+"Fresh pair: wide (1, 9)",clear98,section 98 (deterministic; first stints differ),9_1_9,2,3e7,194.297,157.12,0,196.641,197.109,162.578,34.531,True,False
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,0,1e7,178.906,176.8,0,181.016,176.641,171.328,5.312,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,0,3e7,177.969,176.8,0,181.406,178.047,172.969,5.078,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,0,9e7,178.672,176.8,0,181.562,179.375,179.609,-0.234,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,1,1e7,179.141,176.8,0,197.188,187.422,192.656,-5.234,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,1,3e7,176.719,176.8,327680,202.031,208.359,203.984,4.375,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,1,9e7,183.906,176.8,0,211.25,221.016,217.734,3.281,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,2,1e7,177.812,176.8,0,180.781,176.25,172.266,3.984,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,2,3e7,177.109,176.8,0,181.484,178.906,174.141,4.766,True,True
+"Graded wide 4, 3, 4: B's stint length",clear,section 96,4_3_4,2,9e7,178.906,176.8,0,178.906,179.609,177.344,2.266,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,0,1e7,180.938,176.8,0,192.5,178.906,160.0,18.906,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,0,3e7,178.984,176.8,0,190.391,177.344,158.984,18.359,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,0,9e7,181.016,176.8,0,188.438,180.156,166.797,13.359,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,1,1e7,184.062,176.8,0,197.969,196.094,189.844,6.25,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,1,3e7,182.656,176.8,0,192.344,198.203,183.828,14.375,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,1,9e7,170.234,176.8,327680,194.375,198.438,176.719,21.719,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,2,1e7,187.734,176.8,0,193.203,197.109,183.828,13.281,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,2,3e7,166.406,176.8,327680,195.234,195.781,183.438,12.344,True,True
+"Graded wide 4, 3, 4: B's stint length",vtrace,section 96,4_3_4,2,9e7,163.75,176.8,491520,193.75,198.203,185.469,12.734,True,True

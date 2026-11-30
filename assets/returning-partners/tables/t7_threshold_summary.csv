@@ -1,0 +1,36 @@
+section,pair,learner,b_stint,budget,runs,holds_both_70%,holds_both_75%,holds_both_80%,holds_both_85%,holds_both_90%
+95,"simple (0, 7)",CLEAR,3e7,,6,6,6,6,6,6
+95,"simple (0, 7)",V-trace,3e7,,6,6,6,6,6,6
+95,"simple (0, 7)",PPO,3e7,,6,5,5,5,5,3
+95,"wide (3, 4)",CLEAR,3e7,,6,6,6,6,0,0
+95,"wide (3, 4)",V-trace,3e7,,6,6,5,4,0,0
+95,"wide (3, 4)",PPO,3e7,,6,6,4,3,3,1
+95,"wide (0, 4)",CLEAR,3e7,,6,0,0,0,0,0
+95,"wide (0, 4)",V-trace,3e7,,6,0,0,0,0,0
+95,"wide (0, 4)",PPO,3e7,,6,0,0,0,0,0
+97,"simple (0, 7)",EWC,3e7,,6,6,6,6,6,6
+97,"simple (0, 7)",V-trace (control),3e7,,6,6,6,6,6,5
+97,"wide (3, 4)",EWC,3e7,,6,6,6,6,2,0
+97,"wide (3, 4)",V-trace (control),3e7,,6,6,6,5,1,0
+97,"wide (0, 4)",EWC,3e7,,6,0,0,0,0,0
+97,"wide (0, 4)",V-trace (control),3e7,,6,0,0,0,0,0
+96,"wide (4, 3, 4)",CLEAR,1e7,,3,3,3,3,0,0
+96,"wide (4, 3, 4)",CLEAR,3e7,,3,3,3,2,0,0
+96,"wide (4, 3, 4)",CLEAR,9e7,,3,3,3,3,0,0
+96,"wide (4, 3, 4)",V-trace,1e7,,3,3,3,3,0,0
+96,"wide (4, 3, 4)",V-trace,3e7,,3,3,3,2,0,0
+96,"wide (4, 3, 4)",V-trace,9e7,,3,3,2,1,0,0
+98,"wide (1, 9)",CLEAR,3e7,,6,6,5,4,2,2
+98,"wide (1, 9)",V-trace,3e7,,6,5,5,3,0,0
+93,"simple (0, 7)",joint (PPO),,3e7,3,3,3,3,3,3
+93,"simple (0, 7)",joint (PPO),,6e7,3,3,3,3,3,3
+93,"simple (0, 7)",joint (PPO),,9e7,3,3,3,3,3,3
+93,"wide (3, 4)",joint (PPO),,3e7,3,3,3,3,2,0
+93,"wide (3, 4)",joint (PPO),,6e7,3,3,3,3,3,0
+93,"wide (3, 4)",joint (PPO),,9e7,3,3,3,3,3,0
+85,"wide (0, 4)",joint (PPO),,3e7,3,1,0,0,0,0
+85,"wide (0, 4)",joint (PPO),,6e7,3,3,2,1,0,0
+85,"wide (0, 4)",joint (PPO),,9e7,3,3,2,1,0,0
+98,"wide (1, 9)",joint (PPO),,3e7,3,3,3,3,3,3
+98,"wide (1, 9)",joint (PPO),,6e7,3,3,3,3,3,3
+98,"wide (1, 9)",joint (PPO),,9e7,3,3,3,3,3,3

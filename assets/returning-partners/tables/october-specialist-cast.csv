@@ -1,0 +1,265 @@
+layout,training_partner,model,training_seed,test_partner,whole_game,interval_low,interval_high,early_score,scripted_reference,scripted_early
+asymm_advantages,onion_bot,Recurrent PPO,0,onion_bot,431.875,428.125,435.0,81.25,403.75,80.62000274658203
+asymm_advantages,onion_bot,Recurrent PPO,0,deliver_bot,28.125,21.875,35.0,1.25,208.75,37.5
+asymm_advantages,onion_bot,Recurrent PPO,0,all_rounder,195.625,187.5,203.75,43.125,222.5,49.380001068115234
+asymm_advantages,onion_bot,Recurrent PPO,0,lefty,155.0,135.625,173.75,38.125,190.0,46.880001068115234
+asymm_advantages,onion_bot,Recurrent PPO,0,righty,193.75,179.375,206.875,43.75,205.0,56.25
+asymm_advantages,onion_bot,Recurrent PPO,0,hoarder,188.75,178.125,198.75,1.875,249.3800048828125,26.8799991607666
+asymm_advantages,onion_bot,Recurrent PPO,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,onion_bot,Recurrent PPO,0,soup_snatcher,2.5,0.625,5.0,1.25,118.12000274658203,17.5
+asymm_advantages,onion_bot,Recurrent PPO,0,shadow,106.25,86.25,126.25,25.625,178.1199951171875,46.25
+asymm_advantages,onion_bot,Recurrent PPO,0,loner,202.5,195.0,210.0,41.875,230.0,58.119998931884766
+asymm_advantages,onion_bot,Recurrent PPO,0,passer,10.625,6.25,15.625,0.0,133.75,23.75
+asymm_advantages,onion_bot,RL²,0,onion_bot,428.75,425.0,431.875,80.0,403.75,80.62000274658203
+asymm_advantages,onion_bot,RL²,0,deliver_bot,30.625,23.75,38.75,1.25,208.75,37.5
+asymm_advantages,onion_bot,RL²,0,all_rounder,190.0,178.75,201.25,45.0,222.5,49.380001068115234
+asymm_advantages,onion_bot,RL²,0,lefty,98.75,83.734375,115.625,38.75,190.0,46.880001068115234
+asymm_advantages,onion_bot,RL²,0,righty,161.875,147.5,176.26562499999991,45.0,205.0,56.25
+asymm_advantages,onion_bot,RL²,0,hoarder,188.75,177.5,199.375,1.875,249.3800048828125,26.8799991607666
+asymm_advantages,onion_bot,RL²,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,onion_bot,RL²,0,soup_snatcher,5.625,2.5,8.75,5.0,118.12000274658203,17.5
+asymm_advantages,onion_bot,RL²,0,shadow,42.5,35.0,50.625,21.875,178.1199951171875,46.25
+asymm_advantages,onion_bot,RL²,0,loner,178.75,165.0,192.5,44.375,230.0,58.119998931884766
+asymm_advantages,onion_bot,RL²,0,passer,19.375,15.0,23.75,0.0,133.75,23.75
+asymm_advantages,onion_bot,MeLIBA,0,onion_bot,431.25,427.5,434.375,79.375,403.75,80.62000274658203
+asymm_advantages,onion_bot,MeLIBA,0,deliver_bot,29.375,22.5,36.875,1.25,208.75,37.5
+asymm_advantages,onion_bot,MeLIBA,0,all_rounder,201.875,195.625,208.125,43.125,222.5,49.380001068115234
+asymm_advantages,onion_bot,MeLIBA,0,lefty,185.625,171.234375,196.875,38.125,190.0,46.880001068115234
+asymm_advantages,onion_bot,MeLIBA,0,righty,208.75,201.875,215.625,43.125,205.0,56.25
+asymm_advantages,onion_bot,MeLIBA,0,hoarder,184.375,171.875,195.625,1.875,249.3800048828125,26.8799991607666
+asymm_advantages,onion_bot,MeLIBA,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,onion_bot,MeLIBA,0,soup_snatcher,0.0,0.0,0.0,0.0,118.12000274658203,17.5
+asymm_advantages,onion_bot,MeLIBA,0,shadow,168.75,161.25,175.625,31.25,178.1199951171875,46.25
+asymm_advantages,onion_bot,MeLIBA,0,loner,242.5,236.25,249.375,50.625,230.0,58.119998931884766
+asymm_advantages,onion_bot,MeLIBA,0,passer,3.75,1.25,6.875,0.0,133.75,23.75
+asymm_advantages,all_rounder,Recurrent PPO,0,onion_bot,396.25,386.25,404.375,71.875,403.75,80.62000274658203
+asymm_advantages,all_rounder,Recurrent PPO,0,deliver_bot,31.875,24.375,40.0,1.875,208.75,37.5
+asymm_advantages,all_rounder,Recurrent PPO,0,all_rounder,201.875,190.0,213.125,45.625,222.5,49.380001068115234
+asymm_advantages,all_rounder,Recurrent PPO,0,lefty,144.375,123.75,165.0,39.375,190.0,46.880001068115234
+asymm_advantages,all_rounder,Recurrent PPO,0,righty,186.875,170.0,203.125,45.625,205.0,56.25
+asymm_advantages,all_rounder,Recurrent PPO,0,hoarder,194.375,184.375,203.125,6.25,249.3800048828125,26.8799991607666
+asymm_advantages,all_rounder,Recurrent PPO,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,all_rounder,Recurrent PPO,0,soup_snatcher,5.625,2.5,8.75,3.125,118.12000274658203,17.5
+asymm_advantages,all_rounder,Recurrent PPO,0,shadow,102.5,80.0,124.39062499999991,35.625,178.1199951171875,46.25
+asymm_advantages,all_rounder,Recurrent PPO,0,loner,196.875,181.25,211.875,43.75,230.0,58.119998931884766
+asymm_advantages,all_rounder,Recurrent PPO,0,passer,23.125,16.875,30.0,0.0,133.75,23.75
+asymm_advantages,all_rounder,RL²,0,onion_bot,381.875,373.75,389.375,73.75,403.75,80.62000274658203
+asymm_advantages,all_rounder,RL²,0,deliver_bot,32.5,25.0,41.25,1.25,208.75,37.5
+asymm_advantages,all_rounder,RL²,0,all_rounder,200.625,191.875,209.39062499999991,46.875,222.5,49.380001068115234
+asymm_advantages,all_rounder,RL²,0,lefty,136.875,116.25,157.5,40.0,190.0,46.880001068115234
+asymm_advantages,all_rounder,RL²,0,righty,190.0,176.875,202.5,45.0,205.0,56.25
+asymm_advantages,all_rounder,RL²,0,hoarder,201.25,194.375,207.5,6.875,249.3800048828125,26.8799991607666
+asymm_advantages,all_rounder,RL²,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,all_rounder,RL²,0,soup_snatcher,4.375,1.875,7.5,2.5,118.12000274658203,17.5
+asymm_advantages,all_rounder,RL²,0,shadow,103.125,81.875,125.01562499999991,32.5,178.1199951171875,46.25
+asymm_advantages,all_rounder,RL²,0,loner,203.75,188.734375,218.125,47.5,230.0,58.119998931884766
+asymm_advantages,all_rounder,RL²,0,passer,10.625,6.25,15.625,0.0,133.75,23.75
+asymm_advantages,all_rounder,MeLIBA,0,onion_bot,396.875,390.625,402.5,76.875,403.75,80.62000274658203
+asymm_advantages,all_rounder,MeLIBA,0,deliver_bot,31.25,24.359375,39.375,1.25,208.75,37.5
+asymm_advantages,all_rounder,MeLIBA,0,all_rounder,207.5,200.609375,215.0,47.5,222.5,49.380001068115234
+asymm_advantages,all_rounder,MeLIBA,0,lefty,148.125,126.875,168.125,39.375,190.0,46.880001068115234
+asymm_advantages,all_rounder,MeLIBA,0,righty,192.5,177.5,206.875,47.5,205.0,56.25
+asymm_advantages,all_rounder,MeLIBA,0,hoarder,201.25,191.875,209.375,6.875,249.3800048828125,26.8799991607666
+asymm_advantages,all_rounder,MeLIBA,0,plater,0.0,0.0,0.0,0.0,128.1199951171875,21.8799991607666
+asymm_advantages,all_rounder,MeLIBA,0,soup_snatcher,5.0,1.875,8.125,2.5,118.12000274658203,17.5
+asymm_advantages,all_rounder,MeLIBA,0,shadow,119.375,94.984375,144.375,38.125,178.1199951171875,46.25
+asymm_advantages,all_rounder,MeLIBA,0,loner,188.125,173.125,202.5,45.0,230.0,58.119998931884766
+asymm_advantages,all_rounder,MeLIBA,0,passer,26.875,20.0,34.375,0.0,133.75,23.75
+cramped_room,onion_bot,Recurrent PPO,0,onion_bot,219.375,218.125,220.0,40.0,128.1199951171875,35.0
+cramped_room,onion_bot,Recurrent PPO,0,deliver_bot,40.625,36.875,44.375,2.5,120.62000274658203,36.25
+cramped_room,onion_bot,Recurrent PPO,0,all_rounder,153.125,135.625,171.25,39.375,114.37999725341797,36.25
+cramped_room,onion_bot,Recurrent PPO,0,lefty,217.5,215.0,219.375,40.0,128.75,31.25
+cramped_room,onion_bot,Recurrent PPO,0,righty,218.125,215.625,220.0,40.0,113.75,29.3799991607666
+cramped_room,onion_bot,Recurrent PPO,0,hoarder,39.375,31.859375,47.5,0.0,37.5,11.880000114440918
+cramped_room,onion_bot,Recurrent PPO,0,plater,10.0,6.875,13.75,0.0,46.880001068115234,6.25
+cramped_room,onion_bot,Recurrent PPO,0,soup_snatcher,20.0,20.0,20.0,16.25,29.3799991607666,11.25
+cramped_room,onion_bot,Recurrent PPO,0,shadow,128.125,109.375,146.875,35.625,124.37999725341797,25.0
+cramped_room,onion_bot,Recurrent PPO,0,loner,70.0,56.875,85.625,40.0,116.25,35.619998931884766
+cramped_room,onion_bot,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+cramped_room,onion_bot,RL²,0,onion_bot,218.75,216.875,220.0,40.0,128.1199951171875,35.0
+cramped_room,onion_bot,RL²,0,deliver_bot,35.625,30.625,41.25,2.5,120.62000274658203,36.25
+cramped_room,onion_bot,RL²,0,all_rounder,161.875,143.75,180.625,40.0,114.37999725341797,36.25
+cramped_room,onion_bot,RL²,0,lefty,215.625,212.5,218.125,40.0,128.75,31.25
+cramped_room,onion_bot,RL²,0,righty,217.5,215.0,219.375,40.0,113.75,29.3799991607666
+cramped_room,onion_bot,RL²,0,hoarder,55.625,49.375,61.875,1.25,37.5,11.880000114440918
+cramped_room,onion_bot,RL²,0,plater,14.375,11.25,17.5,0.0,46.880001068115234,6.25
+cramped_room,onion_bot,RL²,0,soup_snatcher,20.0,20.0,20.0,18.125,29.3799991607666,11.25
+cramped_room,onion_bot,RL²,0,shadow,165.625,145.625,184.375,39.375,124.37999725341797,25.0
+cramped_room,onion_bot,RL²,0,loner,105.0,80.625,131.875,40.0,116.25,35.619998931884766
+cramped_room,onion_bot,RL²,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+cramped_room,onion_bot,MeLIBA,0,onion_bot,220.0,220.0,220.0,40.0,128.1199951171875,35.0
+cramped_room,onion_bot,MeLIBA,0,deliver_bot,38.125,33.125,43.125,2.5,120.62000274658203,36.25
+cramped_room,onion_bot,MeLIBA,0,all_rounder,153.125,134.375,171.875,39.375,114.37999725341797,36.25
+cramped_room,onion_bot,MeLIBA,0,lefty,216.875,213.734375,219.375,40.0,128.75,31.25
+cramped_room,onion_bot,MeLIBA,0,righty,217.5,215.0,219.375,40.0,113.75,29.3799991607666
+cramped_room,onion_bot,MeLIBA,0,hoarder,13.125,6.875,20.0,0.0,37.5,11.880000114440918
+cramped_room,onion_bot,MeLIBA,0,plater,3.125,0.625,5.625,0.0,46.880001068115234,6.25
+cramped_room,onion_bot,MeLIBA,0,soup_snatcher,20.0,20.0,20.0,18.125,29.3799991607666,11.25
+cramped_room,onion_bot,MeLIBA,0,shadow,128.125,107.5,148.76562499999991,35.625,124.37999725341797,25.0
+cramped_room,onion_bot,MeLIBA,0,loner,78.75,59.375,101.25,40.0,116.25,35.619998931884766
+cramped_room,onion_bot,MeLIBA,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+cramped_room,all_rounder,Recurrent PPO,0,onion_bot,215.0,211.875,217.5,40.0,128.1199951171875,35.0
+cramped_room,all_rounder,Recurrent PPO,0,deliver_bot,50.0,45.609375,54.375,1.875,120.62000274658203,36.25
+cramped_room,all_rounder,Recurrent PPO,0,all_rounder,214.375,211.25,216.89062499999991,40.0,114.37999725341797,36.25
+cramped_room,all_rounder,Recurrent PPO,0,lefty,214.375,210.625,217.5,40.0,128.75,31.25
+cramped_room,all_rounder,Recurrent PPO,0,righty,214.375,209.375,218.125,40.0,113.75,29.3799991607666
+cramped_room,all_rounder,Recurrent PPO,0,hoarder,68.75,60.625,76.25,3.125,37.5,11.880000114440918
+cramped_room,all_rounder,Recurrent PPO,0,plater,11.25,8.109375,14.375,0.0,46.880001068115234,6.25
+cramped_room,all_rounder,Recurrent PPO,0,soup_snatcher,9.375,6.25,12.5,8.125,29.3799991607666,11.25
+cramped_room,all_rounder,Recurrent PPO,0,shadow,201.25,193.75,207.5,40.0,124.37999725341797,25.0
+cramped_room,all_rounder,Recurrent PPO,0,loner,210.0,206.875,213.75,40.0,116.25,35.619998931884766
+cramped_room,all_rounder,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+cramped_room,all_rounder,RL²,0,onion_bot,217.5,215.0,219.375,40.0,128.1199951171875,35.0
+cramped_room,all_rounder,RL²,0,deliver_bot,53.125,49.375,56.875,1.875,120.62000274658203,36.25
+cramped_room,all_rounder,RL²,0,all_rounder,213.125,210.0,216.25,40.0,114.37999725341797,36.25
+cramped_room,all_rounder,RL²,0,lefty,211.875,208.75,215.0,40.0,128.75,31.25
+cramped_room,all_rounder,RL²,0,righty,215.625,211.875,218.75,40.0,113.75,29.3799991607666
+cramped_room,all_rounder,RL²,0,hoarder,70.0,64.375,75.625,3.75,37.5,11.880000114440918
+cramped_room,all_rounder,RL²,0,plater,10.625,6.875,15.0,0.0,46.880001068115234,6.25
+cramped_room,all_rounder,RL²,0,soup_snatcher,21.875,20.0,24.375,18.125,29.3799991607666,11.25
+cramped_room,all_rounder,RL²,0,shadow,197.5,188.75,205.0,39.375,124.37999725341797,25.0
+cramped_room,all_rounder,RL²,0,loner,211.25,208.125,214.375,40.0,116.25,35.619998931884766
+cramped_room,all_rounder,RL²,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+cramped_room,all_rounder,MeLIBA,0,onion_bot,218.125,215.625,220.0,40.0,128.1199951171875,35.0
+cramped_room,all_rounder,MeLIBA,0,deliver_bot,43.75,39.375,48.75,0.625,120.62000274658203,36.25
+cramped_room,all_rounder,MeLIBA,0,all_rounder,214.375,211.25,216.875,40.0,114.37999725341797,36.25
+cramped_room,all_rounder,MeLIBA,0,lefty,211.875,208.125,215.625,39.375,128.75,31.25
+cramped_room,all_rounder,MeLIBA,0,righty,215.625,211.875,218.75,40.0,113.75,29.3799991607666
+cramped_room,all_rounder,MeLIBA,0,hoarder,80.625,74.375,86.25,7.5,37.5,11.880000114440918
+cramped_room,all_rounder,MeLIBA,0,plater,11.25,7.5,15.0,0.0,46.880001068115234,6.25
+cramped_room,all_rounder,MeLIBA,0,soup_snatcher,5.625,2.5,8.75,5.0,29.3799991607666,11.25
+cramped_room,all_rounder,MeLIBA,0,shadow,201.25,197.5,205.0,39.375,124.37999725341797,25.0
+cramped_room,all_rounder,MeLIBA,0,loner,214.375,211.25,217.5,40.0,116.25,35.619998931884766
+cramped_room,all_rounder,MeLIBA,0,passer,0.0,0.0,0.0,0.0,35.0,9.380000114440918
+coord_ring,onion_bot,Recurrent PPO,0,onion_bot,0.0,0.0,0.0,0.0,64.37999725341797,2.5
+coord_ring,onion_bot,Recurrent PPO,0,deliver_bot,0.0,0.0,0.0,0.0,77.5,7.5
+coord_ring,onion_bot,Recurrent PPO,0,all_rounder,0.0,0.0,0.0,0.0,69.37999725341797,3.75
+coord_ring,onion_bot,Recurrent PPO,0,lefty,0.0,0.0,0.0,0.0,65.62000274658203,10.0
+coord_ring,onion_bot,Recurrent PPO,0,righty,0.0,0.0,0.0,0.0,75.0,6.25
+coord_ring,onion_bot,Recurrent PPO,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,onion_bot,Recurrent PPO,0,plater,0.0,0.0,0.0,0.0,45.619998931884766,5.619999885559082
+coord_ring,onion_bot,Recurrent PPO,0,soup_snatcher,0.0,0.0,0.0,0.0,25.6200008392334,2.5
+coord_ring,onion_bot,Recurrent PPO,0,shadow,0.0,0.0,0.0,0.0,60.619998931884766,3.75
+coord_ring,onion_bot,Recurrent PPO,0,loner,0.0,0.0,0.0,0.0,68.75,3.119999885559082
+coord_ring,onion_bot,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+coord_ring,onion_bot,RL²,0,onion_bot,166.25,162.5,170.0,19.375,64.37999725341797,2.5
+coord_ring,onion_bot,RL²,0,deliver_bot,8.125,5.0,11.25,0.0,77.5,7.5
+coord_ring,onion_bot,RL²,0,all_rounder,130.0,125.0,135.0,18.75,69.37999725341797,3.75
+coord_ring,onion_bot,RL²,0,lefty,115.625,110.625,120.625,18.75,65.62000274658203,10.0
+coord_ring,onion_bot,RL²,0,righty,178.125,175.0,181.25,22.5,75.0,6.25
+coord_ring,onion_bot,RL²,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,onion_bot,RL²,0,plater,0.0,0.0,0.0,0.0,45.619998931884766,5.619999885559082
+coord_ring,onion_bot,RL²,0,soup_snatcher,0.0,0.0,0.0,0.0,25.6200008392334,2.5
+coord_ring,onion_bot,RL²,0,shadow,89.375,84.375,93.75,11.875,60.619998931884766,3.75
+coord_ring,onion_bot,RL²,0,loner,155.625,152.5,158.75,20.0,68.75,3.119999885559082
+coord_ring,onion_bot,RL²,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+coord_ring,onion_bot,MeLIBA,0,onion_bot,178.125,175.625,180.0,21.25,64.37999725341797,2.5
+coord_ring,onion_bot,MeLIBA,0,deliver_bot,8.75,5.625,11.890624999999915,0.0,77.5,7.5
+coord_ring,onion_bot,MeLIBA,0,all_rounder,135.625,128.75,141.875,19.375,69.37999725341797,3.75
+coord_ring,onion_bot,MeLIBA,0,lefty,104.375,95.0,113.75,20.0,65.62000274658203,10.0
+coord_ring,onion_bot,MeLIBA,0,righty,195.0,190.0,199.375,20.625,75.0,6.25
+coord_ring,onion_bot,MeLIBA,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,onion_bot,MeLIBA,0,plater,0.0,0.0,0.0,0.0,45.619998931884766,5.619999885559082
+coord_ring,onion_bot,MeLIBA,0,soup_snatcher,4.375,1.8593750000000009,7.5,0.0,25.6200008392334,2.5
+coord_ring,onion_bot,MeLIBA,0,shadow,70.0,62.5,77.5,17.5,60.619998931884766,3.75
+coord_ring,onion_bot,MeLIBA,0,loner,151.25,143.75,158.125,20.625,68.75,3.119999885559082
+coord_ring,onion_bot,MeLIBA,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+coord_ring,all_rounder,Recurrent PPO,0,onion_bot,0.0,0.0,0.0,0.0,64.37999725341797,2.5
+coord_ring,all_rounder,Recurrent PPO,0,deliver_bot,65.0,59.375,70.625,1.25,77.5,7.5
+coord_ring,all_rounder,Recurrent PPO,0,all_rounder,162.5,159.375,165.625,22.5,69.37999725341797,3.75
+coord_ring,all_rounder,Recurrent PPO,0,lefty,161.875,156.875,166.875,20.0,65.62000274658203,10.0
+coord_ring,all_rounder,Recurrent PPO,0,righty,18.125,11.875,25.625,1.875,75.0,6.25
+coord_ring,all_rounder,Recurrent PPO,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,all_rounder,Recurrent PPO,0,plater,3.125,0.625,5.625,0.0,45.619998931884766,5.619999885559082
+coord_ring,all_rounder,Recurrent PPO,0,soup_snatcher,0.0,0.0,0.0,0.0,25.6200008392334,2.5
+coord_ring,all_rounder,Recurrent PPO,0,shadow,120.0,107.484375,131.875,18.125,60.619998931884766,3.75
+coord_ring,all_rounder,Recurrent PPO,0,loner,155.625,150.625,160.625,23.125,68.75,3.119999885559082
+coord_ring,all_rounder,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+coord_ring,all_rounder,RL²,0,onion_bot,0.0,0.0,0.0,0.0,64.37999725341797,2.5
+coord_ring,all_rounder,RL²,0,deliver_bot,8.75,5.625,11.875,0.0,77.5,7.5
+coord_ring,all_rounder,RL²,0,all_rounder,143.125,138.75,146.89062499999991,15.0,69.37999725341797,3.75
+coord_ring,all_rounder,RL²,0,lefty,139.375,136.875,141.25,20.0,65.62000274658203,10.0
+coord_ring,all_rounder,RL²,0,righty,20.625,13.75,27.515624999999915,1.875,75.0,6.25
+coord_ring,all_rounder,RL²,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,all_rounder,RL²,0,plater,0.0,0.0,0.0,0.0,45.619998931884766,5.619999885559082
+coord_ring,all_rounder,RL²,0,soup_snatcher,0.0,0.0,0.0,0.0,25.6200008392334,2.5
+coord_ring,all_rounder,RL²,0,shadow,103.75,91.25,115.64062499999991,11.25,60.619998931884766,3.75
+coord_ring,all_rounder,RL²,0,loner,134.375,131.25,137.5,14.375,68.75,3.119999885559082
+coord_ring,all_rounder,RL²,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+coord_ring,all_rounder,MeLIBA,0,onion_bot,0.0,0.0,0.0,0.0,64.37999725341797,2.5
+coord_ring,all_rounder,MeLIBA,0,deliver_bot,100.0,94.375,105.0,16.875,77.5,7.5
+coord_ring,all_rounder,MeLIBA,0,all_rounder,185.625,182.5,188.75,35.0,69.37999725341797,3.75
+coord_ring,all_rounder,MeLIBA,0,lefty,186.25,182.5,190.0,29.375,65.62000274658203,10.0
+coord_ring,all_rounder,MeLIBA,0,righty,24.375,18.125,31.25,2.5,75.0,6.25
+coord_ring,all_rounder,MeLIBA,0,hoarder,0.0,0.0,0.0,0.0,40.619998931884766,9.380000114440918
+coord_ring,all_rounder,MeLIBA,0,plater,3.75,1.25,6.25,0.0,45.619998931884766,5.619999885559082
+coord_ring,all_rounder,MeLIBA,0,soup_snatcher,0.0,0.0,0.0,0.0,25.6200008392334,2.5
+coord_ring,all_rounder,MeLIBA,0,shadow,153.125,146.234375,160.0,30.0,60.619998931884766,3.75
+coord_ring,all_rounder,MeLIBA,0,loner,187.5,183.125,191.875,37.5,68.75,3.119999885559082
+coord_ring,all_rounder,MeLIBA,0,passer,0.0,0.0,0.0,0.0,35.619998931884766,1.25
+counter_circuit,onion_bot,Recurrent PPO,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,onion_bot,Recurrent PPO,0,deliver_bot,0.0,0.0,0.0,0.0,65.0,7.5
+counter_circuit,onion_bot,Recurrent PPO,0,all_rounder,7.5,3.75,11.875,0.0,83.75,6.880000114440918
+counter_circuit,onion_bot,Recurrent PPO,0,lefty,5.0,2.5,8.125,1.25,81.25,12.5
+counter_circuit,onion_bot,Recurrent PPO,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,onion_bot,Recurrent PPO,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,onion_bot,Recurrent PPO,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,onion_bot,Recurrent PPO,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,onion_bot,Recurrent PPO,0,shadow,0.625,0.0,1.875,0.0,63.75,3.119999885559082
+counter_circuit,onion_bot,Recurrent PPO,0,loner,5.625,2.5,8.75,0.625,103.75,13.119999885559082
+counter_circuit,onion_bot,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284
+counter_circuit,onion_bot,RL²,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,onion_bot,RL²,0,deliver_bot,0.0,0.0,0.0,0.0,65.0,7.5
+counter_circuit,onion_bot,RL²,0,all_rounder,10.625,6.875,14.375,3.75,83.75,6.880000114440918
+counter_circuit,onion_bot,RL²,0,lefty,16.875,13.75,20.0,13.75,81.25,12.5
+counter_circuit,onion_bot,RL²,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,onion_bot,RL²,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,onion_bot,RL²,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,onion_bot,RL²,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,onion_bot,RL²,0,shadow,0.0,0.0,0.0,0.0,63.75,3.119999885559082
+counter_circuit,onion_bot,RL²,0,loner,13.75,10.625,16.875,10.625,103.75,13.119999885559082
+counter_circuit,onion_bot,RL²,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284
+counter_circuit,onion_bot,MeLIBA,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,onion_bot,MeLIBA,0,deliver_bot,0.0,0.0,0.0,0.0,65.0,7.5
+counter_circuit,onion_bot,MeLIBA,0,all_rounder,6.25,1.875,11.875,1.25,83.75,6.880000114440918
+counter_circuit,onion_bot,MeLIBA,0,lefty,6.25,3.125,10.0,5.625,81.25,12.5
+counter_circuit,onion_bot,MeLIBA,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,onion_bot,MeLIBA,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,onion_bot,MeLIBA,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,onion_bot,MeLIBA,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,onion_bot,MeLIBA,0,shadow,0.0,0.0,0.0,0.0,63.75,3.119999885559082
+counter_circuit,onion_bot,MeLIBA,0,loner,7.5,3.75,11.875,5.0,103.75,13.119999885559082
+counter_circuit,onion_bot,MeLIBA,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284
+counter_circuit,all_rounder,Recurrent PPO,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,all_rounder,Recurrent PPO,0,deliver_bot,1.875,0.0,4.375,0.0,65.0,7.5
+counter_circuit,all_rounder,Recurrent PPO,0,all_rounder,76.875,74.375,79.375,6.875,83.75,6.880000114440918
+counter_circuit,all_rounder,Recurrent PPO,0,lefty,83.75,81.25,86.875,17.5,81.25,12.5
+counter_circuit,all_rounder,Recurrent PPO,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,all_rounder,Recurrent PPO,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,all_rounder,Recurrent PPO,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,all_rounder,Recurrent PPO,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,all_rounder,Recurrent PPO,0,shadow,64.375,60.625,68.125,2.5,63.75,3.119999885559082
+counter_circuit,all_rounder,Recurrent PPO,0,loner,78.125,75.0,81.25,4.375,103.75,13.119999885559082
+counter_circuit,all_rounder,Recurrent PPO,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284
+counter_circuit,all_rounder,RL²,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,all_rounder,RL²,0,deliver_bot,5.0,1.875,8.75,0.0,65.0,7.5
+counter_circuit,all_rounder,RL²,0,all_rounder,78.75,76.875,80.0,7.5,83.75,6.880000114440918
+counter_circuit,all_rounder,RL²,0,lefty,70.0,66.25,73.125,16.875,81.25,12.5
+counter_circuit,all_rounder,RL²,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,all_rounder,RL²,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,all_rounder,RL²,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,all_rounder,RL²,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,all_rounder,RL²,0,shadow,21.25,16.25,26.875,0.625,63.75,3.119999885559082
+counter_circuit,all_rounder,RL²,0,loner,77.5,75.0,79.375,8.75,103.75,13.119999885559082
+counter_circuit,all_rounder,RL²,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284
+counter_circuit,all_rounder,MeLIBA,0,onion_bot,0.0,0.0,0.0,0.0,66.25,4.380000114440918
+counter_circuit,all_rounder,MeLIBA,0,deliver_bot,7.5,3.75,11.875,0.0,65.0,7.5
+counter_circuit,all_rounder,MeLIBA,0,all_rounder,89.375,85.625,93.14062499999991,5.625,83.75,6.880000114440918
+counter_circuit,all_rounder,MeLIBA,0,lefty,97.5,95.0,99.375,19.375,81.25,12.5
+counter_circuit,all_rounder,MeLIBA,0,righty,0.0,0.0,0.0,0.0,70.0,9.380000114440918
+counter_circuit,all_rounder,MeLIBA,0,hoarder,0.0,0.0,0.0,0.0,49.380001068115234,11.25
+counter_circuit,all_rounder,MeLIBA,0,plater,0.0,0.0,0.0,0.0,20.6200008392334,3.75
+counter_circuit,all_rounder,MeLIBA,0,soup_snatcher,0.0,0.0,0.0,0.0,20.0,3.75
+counter_circuit,all_rounder,MeLIBA,0,shadow,51.875,41.875,61.875,1.875,63.75,3.119999885559082
+counter_circuit,all_rounder,MeLIBA,0,loner,93.75,89.375,98.125,3.75,103.75,13.119999885559082
+counter_circuit,all_rounder,MeLIBA,0,passer,0.0,0.0,0.0,0.0,37.5,1.8799999952316284

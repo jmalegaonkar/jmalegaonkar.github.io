@@ -1,0 +1,586 @@
+study,panel_or_donor_bank,target,record,points
+112,section 110 cast,ippo_seed60,genuine,-2.2408536585365852
+112,section 110 cast,ippo_seed61,genuine,141.80555555555554
+112,section 110 cast,ippo_seed62,genuine,183.43987823439878
+112,section 110 cast,ippo_seed63,genuine,13.524399690162664
+112,section 110 cast,ippo_seed64,genuine,111.8106686701728
+112,section 110 cast,ippo_seed65,genuine,42.26299694189603
+112,section 110 cast,ippo_seed66,genuine,63.53474320241692
+112,section 110 cast,ippo_seed67,genuine,153.65413533834587
+112,section 110 cast,ippo_seed68,genuine,-15.140898705255141
+112,section 110 cast,ippo_seed69,genuine,115.59478127398312
+112,section 110 cast,ippo_seed60,own,-3.4451219512195124
+112,section 110 cast,ippo_seed61,own,141.66666666666666
+112,section 110 cast,ippo_seed62,own,183.66818873668188
+112,section 110 cast,ippo_seed63,own,9.620449264136328
+112,section 110 cast,ippo_seed64,own,114.54545454545455
+112,section 110 cast,ippo_seed65,own,47.55351681957187
+112,section 110 cast,ippo_seed66,own,69.24471299093656
+112,section 110 cast,ippo_seed67,own,150.82706766917292
+112,section 110 cast,ippo_seed68,own,-32.277227722772274
+112,section 110 cast,ippo_seed69,own,114.04451266308519
+112,section 110 cast,ippo_seed60,never,-50.27439024390244
+112,section 110 cast,ippo_seed61,never,123.07098765432099
+112,section 110 cast,ippo_seed62,never,157.3820395738204
+112,section 110 cast,ippo_seed63,never,4.3996901626646014
+112,section 110 cast,ippo_seed64,never,13.839218632607063
+112,section 110 cast,ippo_seed65,never,-16.743119266055047
+112,section 110 cast,ippo_seed66,never,3.897280966767372
+112,section 110 cast,ippo_seed67,never,96.03007518796993
+112,section 110 cast,ippo_seed68,never,-43.74714394516375
+112,section 110 cast,ippo_seed69,never,87.76669224865695
+112,section 110 cast,ippo_seed60,reader,-73.9939024390244
+112,section 110 cast,ippo_seed61,reader,121.1574074074074
+112,section 110 cast,ippo_seed62,reader,142.45053272450534
+112,section 110 cast,ippo_seed63,reader,5.762974438419829
+112,section 110 cast,ippo_seed64,reader,99.48910593538693
+112,section 110 cast,ippo_seed65,reader,52.20183486238532
+112,section 110 cast,ippo_seed66,reader,56.23867069486405
+112,section 110 cast,ippo_seed67,reader,110.33082706766918
+112,section 110 cast,ippo_seed68,reader,-68.75856816450876
+112,section 110 cast,ippo_seed69,reader,75.27244819646968
+112,section 110 cast,ippo_seed60,donor/matcher,-76.9359756097561
+112,section 110 cast,ippo_seed61,donor/matcher,137.94753086419752
+112,section 110 cast,ippo_seed62,donor/matcher,158.12785388127853
+112,section 110 cast,ippo_seed63,donor/matcher,2.943454686289698
+112,section 110 cast,ippo_seed64,donor/matcher,95.92787377911345
+112,section 110 cast,ippo_seed65,donor/matcher,33.883792048929664
+112,section 110 cast,ippo_seed66,donor/matcher,-28.172205438066467
+112,section 110 cast,ippo_seed67,donor/matcher,146.4812030075188
+112,section 110 cast,ippo_seed68,donor/matcher,-26.1995430312262
+112,section 110 cast,ippo_seed69,donor/matcher,100.2302379125096
+112,section 110 cast,ippo_seed60,hybrid/matcher,-78.8109756097561
+112,section 110 cast,ippo_seed61,hybrid/matcher,137.94753086419752
+112,section 110 cast,ippo_seed62,hybrid/matcher,159.23896499238964
+112,section 110 cast,ippo_seed63,hybrid/matcher,-1.3013168086754454
+112,section 110 cast,ippo_seed64,hybrid/matcher,110.30803906836965
+112,section 110 cast,ippo_seed65,hybrid/matcher,56.00917431192661
+112,section 110 cast,ippo_seed66,hybrid/matcher,-23.610271903323262
+112,section 110 cast,ippo_seed67,hybrid/matcher,145.9699248120301
+112,section 110 cast,ippo_seed68,hybrid/matcher,-21.5993907083016
+112,section 110 cast,ippo_seed69,hybrid/matcher,104.09823484267076
+112,section 110 cast,ippo_seed60,donor/reader,-76.9359756097561
+112,section 110 cast,ippo_seed61,donor/reader,137.94753086419752
+112,section 110 cast,ippo_seed62,donor/reader,176.22526636225265
+112,section 110 cast,ippo_seed63,donor/reader,12.84275755228505
+112,section 110 cast,ippo_seed64,donor/reader,88.68519909842225
+112,section 110 cast,ippo_seed65,donor/reader,31.788990825688074
+112,section 110 cast,ippo_seed66,donor/reader,48.47432024169184
+112,section 110 cast,ippo_seed67,donor/reader,101.81954887218045
+112,section 110 cast,ippo_seed68,donor/reader,-49.71820258948972
+112,section 110 cast,ippo_seed69,donor/reader,100.2302379125096
+112,section 110 cast,ippo_seed60,hybrid/reader,-78.8109756097561
+112,section 110 cast,ippo_seed61,hybrid/reader,137.94753086419752
+112,section 110 cast,ippo_seed62,hybrid/reader,180.30441400304414
+112,section 110 cast,ippo_seed63,hybrid/reader,11.758326878388846
+112,section 110 cast,ippo_seed64,hybrid/reader,110.99924868519909
+112,section 110 cast,ippo_seed65,hybrid/reader,56.957186544342505
+112,section 110 cast,ippo_seed66,hybrid/reader,68.85196374622356
+112,section 110 cast,ippo_seed67,hybrid/reader,121.18796992481202
+112,section 110 cast,ippo_seed68,hybrid/reader,-63.06169078446306
+112,section 110 cast,ippo_seed69,hybrid/reader,104.09823484267076
+112,section 110 cast,ippo_seed60,lived/matcher,-70.22865853658537
+112,section 110 cast,ippo_seed61,lived/matcher,136.95987654320987
+112,section 110 cast,ippo_seed62,lived/matcher,153.43987823439878
+112,section 110 cast,ippo_seed63,lived/matcher,3.020914020139427
+112,section 110 cast,ippo_seed64,lived/matcher,98.99323816679188
+112,section 110 cast,ippo_seed65,lived/matcher,29.143730886850154
+112,section 110 cast,ippo_seed66,lived/matcher,-6.706948640483383
+112,section 110 cast,ippo_seed67,lived/matcher,145.4436090225564
+112,section 110 cast,ippo_seed68,lived/matcher,-28.17974105102818
+112,section 110 cast,ippo_seed69,lived/matcher,94.2900997697621
+112,section 110 cast,ippo_seed60,lived/reader,-70.22865853658537
+112,section 110 cast,ippo_seed61,lived/reader,136.95987654320987
+112,section 110 cast,ippo_seed62,lived/reader,175.32724505327246
+112,section 110 cast,ippo_seed63,lived/reader,12.43996901626646
+112,section 110 cast,ippo_seed64,lived/reader,88.7603305785124
+112,section 110 cast,ippo_seed65,lived/reader,25.856269113149846
+112,section 110 cast,ippo_seed66,lived/reader,55.80060422960725
+112,section 110 cast,ippo_seed67,lived/reader,114.1203007518797
+112,section 110 cast,ippo_seed68,lived/reader,-52.67326732673267
+112,section 110 cast,ippo_seed69,lived/reader,94.2900997697621
+112,section 110 cast,ippo_seed60,random,-52.8109756097561
+112,section 110 cast,ippo_seed61,random,111.03549382716051
+112,section 110 cast,ippo_seed62,random,149.48401826484016
+112,section 110 cast,ippo_seed63,random,0.7823392718822618
+112,section 110 cast,ippo_seed64,random,26.897069872276482
+112,section 110 cast,ippo_seed65,random,-10.093272171253822
+112,section 110 cast,ippo_seed66,random,9.873111782477341
+112,section 110 cast,ippo_seed67,random,84.9624060150376
+112,section 110 cast,ippo_seed68,random,-44.01218583396802
+112,section 110 cast,ippo_seed69,random,87.32924021488873
+112,section 110 cast,ippo_seed60,rank 1-3,-52.78455284552845
+112,section 110 cast,ippo_seed61,rank 1-3,128.76543209876544
+112,section 110 cast,ippo_seed62,rank 1-3,167.46321664129883
+112,section 110 cast,ippo_seed63,rank 1-3,6.041828040278854
+112,section 110 cast,ippo_seed64,rank 1-3,93.29326321061859
+112,section 110 cast,ippo_seed65,rank 1-3,12.67074413863405
+112,section 110 cast,ippo_seed66,rank 1-3,17.683786505538773
+112,section 110 cast,ippo_seed67,rank 1-3,87.25814536340852
+112,section 110 cast,ippo_seed68,rank 1-3,-41.35567402894136
+112,section 110 cast,ippo_seed69,rank 1-3,102.77308774622666
+112,section 110 cast,ippo_seed60,rank 4-7,-55.983231707317074
+112,section 110 cast,ippo_seed61,rank 4-7,98.8233024691358
+112,section 110 cast,ippo_seed62,rank 4-7,150.63165905631658
+112,section 110 cast,ippo_seed63,rank 4-7,1.657629744384198
+112,section 110 cast,ippo_seed64,rank 4-7,4.425244177310294
+112,section 110 cast,ippo_seed65,rank 4-7,-7.335626911314985
+112,section 110 cast,ippo_seed66,rank 4-7,6.480362537764352
+112,section 110 cast,ippo_seed67,rank 4-7,86.18796992481202
+112,section 110 cast,ippo_seed68,rank 4-7,-47.292460015232294
+112,section 110 cast,ippo_seed69,rank 4-7,86.03607060629318
+112,section 110 cast,ippo_seed60,rank 8-10,-48.60772357723577
+112,section 110 cast,ippo_seed61,rank 8-10,109.58847736625513
+112,section 110 cast,ippo_seed62,rank 8-10,129.974632166413
+112,section 110 cast,ippo_seed63,rank 8-10,-5.644203459850246
+112,section 110 cast,ippo_seed64,rank 8-10,-9.536689206110694
+112,section 110 cast,ippo_seed65,rank 8-10,-36.53414882772681
+112,section 110 cast,ippo_seed66,rank 8-10,6.586102719033232
+112,section 110 cast,ippo_seed67,rank 8-10,81.03258145363408
+112,section 110 cast,ippo_seed68,rank 8-10,-42.2949987306423
+112,section 110 cast,ippo_seed69,rank 8-10,73.60961882834485
+112,section 110 cast,ippo_seed60,lived/random,-52.77439024390244
+112,section 110 cast,ippo_seed61,lived/random,122.31481481481482
+112,section 110 cast,ippo_seed62,lived/random,159.1232876712329
+112,section 110 cast,ippo_seed63,lived/random,3.665375677769172
+112,section 110 cast,ippo_seed64,lived/random,37.94139744552968
+112,section 110 cast,ippo_seed65,lived/random,-2.074923547400611
+112,section 110 cast,ippo_seed66,lived/random,26.143504531722055
+112,section 110 cast,ippo_seed67,lived/random,105.60451127819549
+112,section 110 cast,ippo_seed68,lived/random,-44.41736481340442
+112,section 110 cast,ippo_seed69,lived/random,84.96239447429011
+112,section 108 cast,ippo_seed50,genuine,162.42303872889772
+112,section 108 cast,ippo_seed51,genuine,-0.3929273084479371
+112,section 108 cast,ippo_seed52,genuine,-36.07250755287009
+112,section 108 cast,ippo_seed53,genuine,-31.45145145145145
+112,section 108 cast,ippo_seed54,genuine,92.95746785361028
+112,section 108 cast,ippo_seed55,genuine,28.012048192771083
+112,section 108 cast,ippo_seed56,genuine,175.66666666666666
+112,section 108 cast,ippo_seed57,genuine,112.72373540856032
+112,section 108 cast,ippo_seed58,genuine,40.09813542688911
+112,section 108 cast,ippo_seed50,own,163.39622641509433
+112,section 108 cast,ippo_seed51,own,-11.787819253438114
+112,section 108 cast,ippo_seed52,own,-39.21450151057402
+112,section 108 cast,ippo_seed53,own,-34.73473473473474
+112,section 108 cast,ippo_seed54,own,96.65677546983186
+112,section 108 cast,ippo_seed55,own,29.31726907630522
+112,section 108 cast,ippo_seed56,own,175.15686274509804
+112,section 108 cast,ippo_seed57,own,114.28015564202335
+112,section 108 cast,ippo_seed58,own,29.479882237487733
+112,section 108 cast,ippo_seed50,never,126.59384309831182
+112,section 108 cast,ippo_seed51,never,-19.68565815324165
+112,section 108 cast,ippo_seed52,never,-66.72708962739175
+112,section 108 cast,ippo_seed53,never,-37.31731731731732
+112,section 108 cast,ippo_seed54,never,46.80514342235411
+112,section 108 cast,ippo_seed55,never,7.3694779116465865
+112,section 108 cast,ippo_seed56,never,118.47058823529412
+112,section 108 cast,ippo_seed57,never,37.37354085603113
+112,section 108 cast,ippo_seed58,never,-0.2944062806673209
+112,section 108 cast,ippo_seed50,reader,134.37934458788482
+112,section 108 cast,ippo_seed51,reader,-18.703339882121806
+112,section 108 cast,ippo_seed52,reader,-38.20745216515609
+112,section 108 cast,ippo_seed53,reader,-42.74274274274274
+112,section 108 cast,ippo_seed54,reader,50.91988130563798
+112,section 108 cast,ippo_seed55,reader,39.899598393574294
+112,section 108 cast,ippo_seed56,reader,134.8235294117647
+112,section 108 cast,ippo_seed57,reader,120.05836575875486
+112,section 108 cast,ippo_seed58,reader,7.909715407262022
+112,section 108 cast,ippo_seed50,donor/matcher,142.20456802383316
+112,section 108 cast,ippo_seed51,donor/matcher,-14.715127701375245
+112,section 108 cast,ippo_seed52,donor/matcher,-48.51963746223565
+112,section 108 cast,ippo_seed53,donor/matcher,-49.569569569569566
+112,section 108 cast,ippo_seed54,donor/matcher,83.7190900098912
+112,section 108 cast,ippo_seed55,donor/matcher,26.847389558232933
+112,section 108 cast,ippo_seed56,donor/matcher,168.23529411764707
+112,section 108 cast,ippo_seed57,donor/matcher,109.1828793774319
+112,section 108 cast,ippo_seed58,donor/matcher,12.011776251226692
+112,section 108 cast,ippo_seed50,hybrid/matcher,159.66236345580933
+112,section 108 cast,ippo_seed51,hybrid/matcher,-16.640471512770137
+112,section 108 cast,ippo_seed52,hybrid/matcher,-39.798590130916416
+112,section 108 cast,ippo_seed53,hybrid/matcher,-54.274274274274276
+112,section 108 cast,ippo_seed54,hybrid/matcher,80.01978239366963
+112,section 108 cast,ippo_seed55,hybrid/matcher,37.7710843373494
+112,section 108 cast,ippo_seed56,hybrid/matcher,166.76470588235293
+112,section 108 cast,ippo_seed57,hybrid/matcher,113.852140077821
+112,section 108 cast,ippo_seed58,hybrid/matcher,20.255152109911677
+112,section 108 cast,ippo_seed50,donor/reader,155.90863952333663
+112,section 108 cast,ippo_seed51,donor/reader,-15.363457760314342
+112,section 108 cast,ippo_seed52,donor/reader,-48.51963746223565
+112,section 108 cast,ippo_seed53,donor/reader,-47.707707707707705
+112,section 108 cast,ippo_seed54,donor/reader,82.55192878338279
+112,section 108 cast,ippo_seed55,donor/reader,18.815261044176708
+112,section 108 cast,ippo_seed56,donor/reader,128.92156862745097
+112,section 108 cast,ippo_seed57,donor/reader,109.1828793774319
+112,section 108 cast,ippo_seed58,donor/reader,-4.533856722276742
+112,section 108 cast,ippo_seed50,hybrid/reader,159.8808341608739
+112,section 108 cast,ippo_seed51,hybrid/reader,-17.308447937131632
+112,section 108 cast,ippo_seed52,hybrid/reader,-39.798590130916416
+112,section 108 cast,ippo_seed53,hybrid/reader,-50.750750750750754
+112,section 108 cast,ippo_seed54,hybrid/reader,91.61226508407518
+112,section 108 cast,ippo_seed55,hybrid/reader,32.89156626506024
+112,section 108 cast,ippo_seed56,hybrid/reader,152.2941176470588
+112,section 108 cast,ippo_seed57,hybrid/reader,113.852140077821
+112,section 108 cast,ippo_seed58,hybrid/reader,-13.012757605495583
+112,section 108 cast,ippo_seed50,lived/matcher,142.99900695134062
+112,section 108 cast,ippo_seed51,lived/matcher,-17.13163064833006
+112,section 108 cast,ippo_seed52,lived/matcher,-50.01007049345418
+112,section 108 cast,ippo_seed53,lived/matcher,-45.46546546546546
+112,section 108 cast,ippo_seed54,lived/matcher,55.25222551928783
+112,section 108 cast,ippo_seed55,lived/matcher,28.87550200803213
+112,section 108 cast,ippo_seed56,lived/matcher,167.6078431372549
+112,section 108 cast,ippo_seed57,lived/matcher,112.39299610894942
+112,section 108 cast,ippo_seed58,lived/matcher,15.740922473012757
+112,section 108 cast,ippo_seed50,lived/reader,159.9801390268123
+112,section 108 cast,ippo_seed51,lived/reader,-16.070726915520627
+112,section 108 cast,ippo_seed52,lived/reader,-50.01007049345418
+112,section 108 cast,ippo_seed53,lived/reader,-40.66066066066066
+112,section 108 cast,ippo_seed54,lived/reader,68.30860534124629
+112,section 108 cast,ippo_seed55,lived/reader,19.096385542168676
+112,section 108 cast,ippo_seed56,lived/reader,134.9607843137255
+112,section 108 cast,ippo_seed57,lived/reader,112.39299610894942
+112,section 108 cast,ippo_seed58,lived/reader,-6.908734052993131
+112,section 108 cast,ippo_seed50,random,122.31181727904668
+112,section 108 cast,ippo_seed51,random,-18.298624754420434
+112,section 108 cast,ippo_seed52,random,-60.64249748237663
+112,section 108 cast,ippo_seed53,random,-40.46446446446446
+112,section 108 cast,ippo_seed54,random,48.00593471810089
+112,section 108 cast,ippo_seed55,random,8.349397590361447
+112,section 108 cast,ippo_seed56,random,110.30980392156862
+112,section 108 cast,ippo_seed57,random,50.58560311284047
+112,section 108 cast,ippo_seed58,random,-8.288518155053975
+112,section 108 cast,ippo_seed50,rank 1-3,138.47070506454816
+112,section 108 cast,ippo_seed51,rank 1-3,-18.21872953503602
+112,section 108 cast,ippo_seed52,rank 1-3,-50.27861698556563
+112,section 108 cast,ippo_seed53,rank 1-3,-38.85885885885886
+112,section 108 cast,ippo_seed54,rank 1-3,77.44807121661721
+112,section 108 cast,ippo_seed55,rank 1-3,7.737617135207497
+112,section 108 cast,ippo_seed56,rank 1-3,123.4313725490196
+112,section 108 cast,ippo_seed57,rank 1-3,98.63813229571986
+112,section 108 cast,ippo_seed58,rank 1-3,-3.7553156689564937
+112,section 108 cast,ippo_seed50,rank 4-7,119.36444885799403
+112,section 108 cast,ippo_seed51,rank 4-7,-17.38212180746562
+112,section 108 cast,ippo_seed52,rank 4-7,-63.84692849949647
+112,section 108 cast,ippo_seed53,rank 4-7,-40.94094094094094
+112,section 108 cast,ippo_seed54,rank 4-7,35.8704253214639
+112,section 108 cast,ippo_seed55,rank 4-7,5.0451807228915655
+112,section 108 cast,ippo_seed56,rank 4-7,102.49019607843137
+112,section 108 cast,ippo_seed57,rank 4-7,37.46108949416342
+112,section 108 cast,ippo_seed58,rank 4-7,-8.72423945044161
+112,section 108 cast,ippo_seed50,rank 8-10,110.0827540549487
+112,section 108 cast,ippo_seed51,rank 8-10,-19.60052390307793
+112,section 108 cast,ippo_seed52,rank 8-10,-66.73380328969454
+112,section 108 cast,ippo_seed53,rank 8-10,-41.43476810143477
+112,section 108 cast,ippo_seed54,rank 8-10,34.74447741510056
+112,section 108 cast,ippo_seed55,rank 8-10,13.366800535475235
+112,section 108 cast,ippo_seed56,rank 8-10,107.61437908496733
+112,section 108 cast,ippo_seed57,rank 8-10,20.03242542153048
+112,section 108 cast,ippo_seed58,rank 8-10,-12.240758913967943
+112,section 108 cast,ippo_seed50,lived/random,132.03773584905662
+112,section 108 cast,ippo_seed51,lived/random,-18.597249508840864
+112,section 108 cast,ippo_seed52,lived/random,-64.51963746223566
+112,section 108 cast,ippo_seed53,lived/random,-40.32032032032032
+112,section 108 cast,ippo_seed54,lived/random,41.63402571711177
+112,section 108 cast,ippo_seed55,lived/random,11.825301204819276
+112,section 108 cast,ippo_seed56,lived/random,125.35294117647061
+112,section 108 cast,ippo_seed57,lived/random,60.439688715953295
+112,section 108 cast,ippo_seed58,lived/random,4.429833169774288
+113,ten,ippo_seed70,genuine,76.00910470409711
+113,ten,ippo_seed71,genuine,150.35114503816794
+113,ten,ippo_seed72,genuine,46.6566265060241
+113,ten,ippo_seed73,genuine,78.72823618470855
+113,ten,ippo_seed74,genuine,30.586466165413533
+113,ten,ippo_seed75,genuine,61.96923076923077
+113,ten,ippo_seed76,genuine,83.51615326821938
+113,ten,ippo_seed77,genuine,125.74004507888806
+113,ten,ippo_seed78,genuine,42.56923076923077
+113,ten,ippo_seed79,genuine,-14.746404239212717
+113,ten,ippo_seed70,own,76.22154779969651
+113,ten,ippo_seed71,own,153.22137404580153
+113,ten,ippo_seed72,own,41.95783132530121
+113,ten,ippo_seed73,own,72.85389856169569
+113,ten,ippo_seed74,own,26.451127819548873
+113,ten,ippo_seed75,own,41.87692307692308
+113,ten,ippo_seed76,own,86.37114951164538
+113,ten,ippo_seed77,own,133.67392937640872
+113,ten,ippo_seed78,own,38.276923076923076
+113,ten,ippo_seed79,own,-12.0666161998486
+113,ten,ippo_seed70,never,41.092564491654024
+113,ten,ippo_seed71,never,30.244274809160306
+113,ten,ippo_seed72,never,19.93975903614458
+113,ten,ippo_seed73,never,34.473883421650264
+113,ten,ippo_seed74,never,19.48872180451128
+113,ten,ippo_seed75,never,-21.446153846153845
+113,ten,ippo_seed76,never,33.04282494365139
+113,ten,ippo_seed77,never,81.87828700225394
+113,ten,ippo_seed78,never,29.076923076923077
+113,ten,ippo_seed79,never,-14.716124148372446
+113,ten,ippo_seed70,reader,57.25341426403642
+113,ten,ippo_seed71,reader,104.7175572519084
+113,ten,ippo_seed72,reader,23.509036144578314
+113,ten,ippo_seed73,reader,66.97956093868281
+113,ten,ippo_seed74,reader,25.082706766917294
+113,ten,ippo_seed75,reader,-12.0
+113,ten,ippo_seed76,reader,73.2381667918858
+113,ten,ippo_seed77,reader,121.12697220135237
+113,ten,ippo_seed78,reader,33.01538461538462
+113,ten,ippo_seed79,reader,-14.261922785768357
+113,ten,ippo_seed70,donor/matcher,61.289833080424884
+113,ten,ippo_seed71,donor/matcher,135.87786259541986
+113,ten,ippo_seed72,donor/matcher,40.105421686746986
+113,ten,ippo_seed73,donor/matcher,77.6230128690386
+113,ten,ippo_seed74,donor/matcher,33.53383458646616
+113,ten,ippo_seed75,donor/matcher,6.476923076923077
+113,ten,ippo_seed76,donor/matcher,74.72577009767092
+113,ten,ippo_seed77,donor/matcher,123.83170548459805
+113,ten,ippo_seed78,donor/matcher,39.47692307692308
+113,ten,ippo_seed79,donor/matcher,-8.629825889477669
+113,ten,ippo_seed70,hybrid/matcher,72.85280728376328
+113,ten,ippo_seed71,hybrid/matcher,149.6793893129771
+113,ten,ippo_seed72,hybrid/matcher,47.13855421686747
+113,ten,ippo_seed73,hybrid/matcher,80.21196063588191
+113,ten,ippo_seed74,hybrid/matcher,36.34586466165413
+113,ten,ippo_seed75,hybrid/matcher,24.93846153846154
+113,ten,ippo_seed76,hybrid/matcher,87.90383170548459
+113,ten,ippo_seed77,hybrid/matcher,125.24417731029301
+113,ten,ippo_seed78,hybrid/matcher,41.707692307692305
+113,ten,ippo_seed79,hybrid/matcher,-5.934897804693414
+113,ten,ippo_seed70,donor/reader,61.289833080424884
+113,ten,ippo_seed71,donor/reader,45.404580152671755
+113,ten,ippo_seed72,donor/reader,35.33132530120482
+113,ten,ippo_seed73,donor/reader,73.42922028766087
+113,ten,ippo_seed74,donor/reader,33.53383458646616
+113,ten,ippo_seed75,donor/reader,23.276923076923076
+113,ten,ippo_seed76,donor/reader,68.45980465815177
+113,ten,ippo_seed77,donor/reader,100.49586776859505
+113,ten,ippo_seed78,donor/reader,39.47692307692308
+113,ten,ippo_seed79,donor/reader,-8.629825889477669
+113,ten,ippo_seed70,hybrid/reader,72.85280728376328
+113,ten,ippo_seed71,hybrid/reader,117.49618320610686
+113,ten,ippo_seed72,hybrid/reader,50.256024096385545
+113,ten,ippo_seed73,hybrid/reader,75.6548069644209
+113,ten,ippo_seed74,hybrid/reader,36.34586466165413
+113,ten,ippo_seed75,hybrid/reader,31.446153846153845
+113,ten,ippo_seed76,hybrid/reader,82.35912847483095
+113,ten,ippo_seed77,hybrid/reader,118.40721262208865
+113,ten,ippo_seed78,hybrid/reader,41.707692307692305
+113,ten,ippo_seed79,hybrid/reader,-5.934897804693414
+113,ten,ippo_seed70,lived/matcher,60.50075872534143
+113,ten,ippo_seed71,lived/matcher,132.77862595419847
+113,ten,ippo_seed72,lived/matcher,35.18072289156626
+113,ten,ippo_seed73,lived/matcher,74.03482210446631
+113,ten,ippo_seed74,lived/matcher,31.263157894736842
+113,ten,ippo_seed75,lived/matcher,37.49230769230769
+113,ten,ippo_seed76,lived/matcher,74.29000751314801
+113,ten,ippo_seed77,lived/matcher,123.51615326821938
+113,ten,ippo_seed78,lived/matcher,47.07692307692308
+113,ten,ippo_seed79,lived/matcher,-7.221801665404996
+113,ten,ippo_seed70,lived/reader,60.50075872534143
+113,ten,ippo_seed71,lived/reader,57.52671755725191
+113,ten,ippo_seed72,lived/reader,32.394578313253014
+113,ten,ippo_seed73,lived/reader,72.70249810749432
+113,ten,ippo_seed74,lived/reader,31.263157894736842
+113,ten,ippo_seed75,lived/reader,42.815384615384616
+113,ten,ippo_seed76,lived/reader,65.67993989481593
+113,ten,ippo_seed77,lived/reader,108.26446280991736
+113,ten,ippo_seed78,lived/reader,47.07692307692308
+113,ten,ippo_seed79,lived/reader,-7.221801665404996
+113,ten,ippo_seed70,random,39.535660091047035
+113,ten,ippo_seed71,random,35.404580152671755
+113,ten,ippo_seed72,random,20.793674698795183
+113,ten,ippo_seed73,random,32.92657077971234
+113,ten,ippo_seed74,random,17.01052631578947
+113,ten,ippo_seed75,random,-16.978461538461538
+113,ten,ippo_seed76,random,30.184823441021784
+113,ten,ippo_seed77,random,81.97295266716755
+113,ten,ippo_seed78,random,27.48769230769231
+113,ten,ippo_seed79,random,-16.075700227100683
+113,ten,ippo_seed70,rank 1-3,40.35407182599899
+113,ten,ippo_seed71,rank 1-3,51.42493638676845
+113,ten,ippo_seed72,rank 1-3,29.643574297188753
+113,ten,ippo_seed73,rank 1-3,72.30885692657078
+113,ten,ippo_seed74,rank 1-3,33.42355889724311
+113,ten,ippo_seed75,rank 1-3,-3.697435897435897
+113,ten,ippo_seed76,rank 1-3,70.88905584773353
+113,ten,ippo_seed77,rank 1-3,91.24467818682695
+113,ten,ippo_seed78,rank 1-3,27.76410256410257
+113,ten,ippo_seed79,rank 1-3,-8.261418117587686
+113,ten,ippo_seed70,rank 4-7,46.24810318664643
+113,ten,ippo_seed71,rank 4-7,31.282442748091604
+113,ten,ippo_seed72,rank 4-7,20.402861445783135
+113,ten,ippo_seed73,rank 4-7,18.239969719909162
+113,ten,ippo_seed74,rank 4-7,4.338345864661654
+113,ten,ippo_seed75,rank 4-7,-19.96923076923077
+113,ten,ippo_seed76,rank 4-7,18.25319308790383
+113,ten,ippo_seed77,rank 4-7,85.66491359879791
+113,ten,ippo_seed78,rank 4-7,29.865384615384617
+113,ten,ippo_seed79,rank 4-7,-19.542013626040877
+113,ten,ippo_seed70,rank 8-10,29.767324228629235
+113,ten,ippo_seed71,rank 8-10,24.880407124681934
+113,ten,ippo_seed72,rank 8-10,12.464859437751004
+113,ten,ippo_seed73,rank 8-10,13.126419379258138
+113,ten,ippo_seed74,rank 8-10,17.493734335839598
+113,ten,ippo_seed75,rank 8-10,-26.27179487179487
+113,ten,ippo_seed76,rank 8-10,5.3894315051339845
+113,ten,ippo_seed77,rank 8-10,67.77861257200101
+113,ten,ippo_seed78,rank 8-10,24.04102564102564
+113,ten,ippo_seed79,rank 8-10,-19.268231138026746
+113,ten,ippo_seed70,lived/random,44.62974203338392
+113,ten,ippo_seed71,lived/random,44.528244274809154
+113,ten,ippo_seed72,lived/random,21.531626506024097
+113,ten,ippo_seed73,lived/random,37.105223315669946
+113,ten,ippo_seed74,lived/random,19.59699248120301
+113,ten,ippo_seed75,lived/random,-3.0676923076923073
+113,ten,ippo_seed76,lived/random,40.50488354620586
+113,ten,ippo_seed77,lived/random,94.6235912847483
+113,ten,ippo_seed78,lived/random,31.85846153846154
+113,ten,ippo_seed79,lived/random,-14.523845571536715
+113,wider,ippo_seed70,genuine,76.00910470409711
+113,wider,ippo_seed71,genuine,150.35114503816794
+113,wider,ippo_seed72,genuine,46.6566265060241
+113,wider,ippo_seed73,genuine,78.72823618470855
+113,wider,ippo_seed74,genuine,30.586466165413533
+113,wider,ippo_seed75,genuine,61.96923076923077
+113,wider,ippo_seed76,genuine,83.51615326821938
+113,wider,ippo_seed77,genuine,125.74004507888806
+113,wider,ippo_seed78,genuine,42.56923076923077
+113,wider,ippo_seed79,genuine,-14.746404239212717
+113,wider,ippo_seed70,own,76.22154779969651
+113,wider,ippo_seed71,own,153.22137404580153
+113,wider,ippo_seed72,own,41.95783132530121
+113,wider,ippo_seed73,own,72.85389856169569
+113,wider,ippo_seed74,own,26.451127819548873
+113,wider,ippo_seed75,own,41.87692307692308
+113,wider,ippo_seed76,own,86.37114951164538
+113,wider,ippo_seed77,own,133.67392937640872
+113,wider,ippo_seed78,own,38.276923076923076
+113,wider,ippo_seed79,own,-12.0666161998486
+113,wider,ippo_seed70,never,41.092564491654024
+113,wider,ippo_seed71,never,30.244274809160306
+113,wider,ippo_seed72,never,19.93975903614458
+113,wider,ippo_seed73,never,34.473883421650264
+113,wider,ippo_seed74,never,19.48872180451128
+113,wider,ippo_seed75,never,-21.446153846153845
+113,wider,ippo_seed76,never,33.04282494365139
+113,wider,ippo_seed77,never,81.87828700225394
+113,wider,ippo_seed78,never,29.076923076923077
+113,wider,ippo_seed79,never,-14.716124148372446
+113,wider,ippo_seed70,reader,57.25341426403642
+113,wider,ippo_seed71,reader,104.7175572519084
+113,wider,ippo_seed72,reader,23.509036144578314
+113,wider,ippo_seed73,reader,66.97956093868281
+113,wider,ippo_seed74,reader,25.082706766917294
+113,wider,ippo_seed75,reader,-12.0
+113,wider,ippo_seed76,reader,73.2381667918858
+113,wider,ippo_seed77,reader,121.12697220135237
+113,wider,ippo_seed78,reader,33.01538461538462
+113,wider,ippo_seed79,reader,-14.261922785768357
+113,wider,ippo_seed70,donor/matcher,63.262518968133534
+113,wider,ippo_seed71,donor/matcher,149.5114503816794
+113,wider,ippo_seed72,donor/matcher,38.22289156626506
+113,wider,ippo_seed73,donor/matcher,77.6230128690386
+113,wider,ippo_seed74,donor/matcher,34.045112781954884
+113,wider,ippo_seed75,donor/matcher,6.476923076923077
+113,wider,ippo_seed76,donor/matcher,25.634861006761835
+113,wider,ippo_seed77,donor/matcher,123.83170548459805
+113,wider,ippo_seed78,donor/matcher,39.47692307692308
+113,wider,ippo_seed79,donor/matcher,-8.508705526116579
+113,wider,ippo_seed70,hybrid/matcher,69.16540212443095
+113,wider,ippo_seed71,hybrid/matcher,155.2824427480916
+113,wider,ippo_seed72,hybrid/matcher,38.855421686746986
+113,wider,ippo_seed73,hybrid/matcher,80.21196063588191
+113,wider,ippo_seed74,hybrid/matcher,30.150375939849624
+113,wider,ippo_seed75,hybrid/matcher,24.93846153846154
+113,wider,ippo_seed76,hybrid/matcher,28.820435762584523
+113,wider,ippo_seed77,hybrid/matcher,125.24417731029301
+113,wider,ippo_seed78,hybrid/matcher,41.707692307692305
+113,wider,ippo_seed79,hybrid/matcher,-8.78122634367903
+113,wider,ippo_seed70,donor/reader,63.262518968133534
+113,wider,ippo_seed71,donor/reader,149.5114503816794
+113,wider,ippo_seed72,donor/reader,28.91566265060241
+113,wider,ippo_seed73,donor/reader,66.20741862225587
+113,wider,ippo_seed74,donor/reader,34.045112781954884
+113,wider,ippo_seed75,donor/reader,23.276923076923076
+113,wider,ippo_seed76,donor/reader,25.634861006761835
+113,wider,ippo_seed77,donor/reader,100.49586776859505
+113,wider,ippo_seed78,donor/reader,39.47692307692308
+113,wider,ippo_seed79,donor/reader,-8.508705526116579
+113,wider,ippo_seed70,hybrid/reader,69.16540212443095
+113,wider,ippo_seed71,hybrid/reader,155.2824427480916
+113,wider,ippo_seed72,hybrid/reader,41.204819277108435
+113,wider,ippo_seed73,hybrid/reader,79.71233913701741
+113,wider,ippo_seed74,hybrid/reader,30.150375939849624
+113,wider,ippo_seed75,hybrid/reader,31.446153846153845
+113,wider,ippo_seed76,hybrid/reader,28.820435762584523
+113,wider,ippo_seed77,hybrid/reader,118.40721262208865
+113,wider,ippo_seed78,hybrid/reader,41.707692307692305
+113,wider,ippo_seed79,hybrid/reader,-8.78122634367903
+113,wider,ippo_seed70,lived/matcher,60.986342943854325
+113,wider,ippo_seed71,lived/matcher,146.04580152671755
+113,wider,ippo_seed72,lived/matcher,34.93975903614458
+113,wider,ippo_seed73,lived/matcher,74.03482210446631
+113,wider,ippo_seed74,lived/matcher,32.46616541353384
+113,wider,ippo_seed75,lived/matcher,37.49230769230769
+113,wider,ippo_seed76,lived/matcher,18.707738542449285
+113,wider,ippo_seed77,lived/matcher,123.51615326821938
+113,wider,ippo_seed78,lived/matcher,47.07692307692308
+113,wider,ippo_seed79,lived/matcher,-8.70552611657835
+113,wider,ippo_seed70,lived/reader,60.986342943854325
+113,wider,ippo_seed71,lived/reader,146.04580152671755
+113,wider,ippo_seed72,lived/reader,28.795180722891565
+113,wider,ippo_seed73,lived/reader,61.13550340651022
+113,wider,ippo_seed74,lived/reader,32.46616541353384
+113,wider,ippo_seed75,lived/reader,42.815384615384616
+113,wider,ippo_seed76,lived/reader,18.707738542449285
+113,wider,ippo_seed77,lived/reader,108.26446280991736
+113,wider,ippo_seed78,lived/reader,47.07692307692308
+113,wider,ippo_seed79,lived/reader,-8.70552611657835
+113,wider,ippo_seed70,random,34.377060331746115
+113,wider,ippo_seed71,random,44.36746512240064
+113,wider,ippo_seed72,random,17.167116742833404
+113,wider,ippo_seed73,random,27.89161815761309
+113,wider,ippo_seed74,random,14.7192118226601
+113,wider,ippo_seed75,random,-21.411671087533158
+113,wider,ippo_seed76,random,26.329697660561152
+113,wider,ippo_seed77,random,84.55763102671052
+113,wider,ippo_seed78,random,29.257824933687
+113,wider,ippo_seed79,random,-16.591401498342428
+113,wider,ippo_seed70,rank 1-3,42.508851795649974
+113,wider,ippo_seed71,rank 1-3,143.53689567430027
+113,wider,ippo_seed72,rank 1-3,27.45983935742972
+113,wider,ippo_seed73,rank 1-3,58.30431491294473
+113,wider,ippo_seed74,rank 1-3,33.10776942355889
+113,wider,ippo_seed75,rank 1-3,-3.697435897435897
+113,wider,ippo_seed76,rank 1-3,58.98822940145254
+113,wider,ippo_seed77,rank 1-3,121.83320811419985
+113,wider,ippo_seed78,rank 1-3,29.0051282051282
+113,wider,ippo_seed79,rank 1-3,-10.850365884430985
+113,wider,ippo_seed70,rank 4-7,33.25493171471927
+113,wider,ippo_seed71,rank 4-7,33.412213740458014
+113,wider,ippo_seed72,rank 4-7,10.485692771084336
+113,wider,ippo_seed73,rank 4-7,54.822104466313405
+113,wider,ippo_seed74,rank 4-7,9.691729323308271
+113,wider,ippo_seed75,rank 4-7,-20.911538461538463
+113,wider,ippo_seed76,rank 4-7,59.83095416979714
+113,wider,ippo_seed77,rank 4-7,95.18031555221637
+113,wider,ippo_seed78,rank 4-7,32.6576923076923
+113,wider,ippo_seed79,rank 4-7,-16.12036336109008
+113,wider,ippo_seed70,rank 8-10,29.75214972180071
+113,wider,ippo_seed71,rank 8-10,14.061068702290077
+113,wider,ippo_seed72,rank 8-10,16.265060240963855
+113,wider,ippo_seed73,rank 8-10,30.86550592985112
+113,wider,ippo_seed74,rank 8-10,7.318295739348371
+113,wider,ippo_seed75,rank 8-10,-22.297435897435893
+113,wider,ippo_seed76,rank 8-10,23.551214625594792
+113,wider,ippo_seed77,rank 8-10,76.18332081141999
+113,wider,ippo_seed78,rank 8-10,33.95897435897436
+113,wider,ippo_seed79,rank 8-10,-12.485490789805702
+113,wider,ippo_seed70,lived/random,37.46219454764272
+113,wider,ippo_seed71,lived/random,56.301131876809684
+113,wider,ippo_seed72,lived/random,14.329040299127541
+113,wider,ippo_seed73,lived/random,28.205382547182122
+113,wider,ippo_seed74,lived/random,15.4866476536168
+113,wider,ippo_seed75,lived/random,-6.332095490716181
+113,wider,ippo_seed76,lived/random,34.604005285111015
+113,wider,ippo_seed77,lived/random,98.24399595844451
+113,wider,ippo_seed78,lived/random,32.9474801061008
+113,wider,ippo_seed79,lived/random,-15.878253152000836

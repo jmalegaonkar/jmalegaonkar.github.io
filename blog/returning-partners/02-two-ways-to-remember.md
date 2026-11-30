@@ -1,53 +1,62 @@
 ---
 layout: post
-title: "2. Two Ways to Remember: Weights vs. Notebooks"
+title: "Thirty million steps with someone else"
 permalink: /blog/returning-partners/two-ways-to-remember/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-After those first kitchen illusions, an obvious suspicion came up: maybe our scripted bots were just too easy. When we checked how fast an ideal observer could tell our scripted partners apart, it only took a median of **6 steps** on the simpler layout and **16 steps** on the wider one, and even a strong type-based baseline (`PLASTIC-Policy`) only gained about **3%** from carrying memory across episodes. If a partner gives away its entire playbook in the first few seconds, memory barely has a job to do.
+In October, A → B → A meant a few games played by one trained cook. Here each letter meant **30 million steps of training**, counted across 256 parallel kitchens. A and B were independently trained partners whose policies stayed fixed. Our learner kept updating the same network and optimizer as the partners changed. Once it finished training with B, we took a checkpoint and let it play A again with the weights frozen and recurrent state empty. The return score is an average over whole 400-step games, so the cook has time to respond to what A does during play.
 
-So we moved beyond hand-coded bots to more complex, independently trained partners, training a pool of **IPPO self-play** cooks (39 of 40 qualified on our layout) whose habits weren't scripted by hand.
+Here is one PPO learner on the wide layout. A is partner 0, B is partner 4, and every row comes from the same training run. Wrong deliveries can make the score negative.
 
-<!-- TODO: Double-check notes on how we transitioned from the scripted/within-episode tests into the 30M-step continual-learning A->B->A regime (and consider splitting the full V-trace / CLEAR / EWC deep dive into its own standalone post). -->
-
-## Memory in Weights: 30 Million Steps With Someone Else
-
-With learned partners in place, we tested a much heavier version of `A → B → A`. Instead of keeping the cook's weights frozen across a few shifts, we let the cook **continually train**: 30 million environment steps with partner `A`, then 30 million with partner `B`, then 30 million back with `A` (no partner labels, no optimizer restarts). At the end of `B`'s stint, we froze the weights, wiped the recurrent state, and dropped the cook back into a fresh 400-step game with `A`.
-
-The forgetting was stark. On one conflicting pair (`wide (0, 4)`), a single learner's scores flipped completely between stints:
-
-| Checkpoint | Score with `A` | Score with `B` |
+| When we stopped training | Play with A | Play with B |
 |---|---:|---:|
-| After training with `A` | **198.4** | −168.4 |
-| After continuing with `B` | **−116.9** | **184.9** |
-| After continuing with `A` again | **198.4** | −158.0 |
+| After 30M steps with A | 198.4 | −168.4 |
+| After another 30M with B | −116.9 | 184.9 |
+| After another 30M back with A | 198.4 | −158.0 |
 
-And it wasn't because one network couldn't hold both partners. On another pair (`wide (1, 7)`), training with `A` and `B` intermixed for 60M steps scored **167–192** with both, while the same budget in sequential blocks left the earlier partner at **6–49**.
+Either job was learnable. Each time the cook got good at the next job, the other teammate had a lousy shift with it. Could both jobs fit in one network? We trained another cook with A and B intermixed. On this particular pair only **one of three** joint runs cleared both partners’ competence bars at 90M steps. A different pair on wide, partners 1 and 7, gave a cleaner comparison. At 60M steps the joint policy scored **167–192** across partners and seeds. With the same total practice in two long blocks, the earlier partner scored **6–49**. There we knew that the network could serve both partners and that the order of practice mattered.
 
-Even the natural fallback (*"surely having met `A` before helps you relearn faster?"*) didn't hold cleanly. Comparing `A → B → A` against a matched `C → B → A` history, earlier experience with `A` actually *lowered* the starting score on `wide (0, 4)` (by **43.5 points** on average) and *raised* it on `simple (0, 5)` (by **37.9 points**), with no consistent advantage in recovery speed on either pair.
+### Why we ran the continuous learner
 
-Standard continual-learning fixes gave a nuanced, split verdict:
+In the first wide-kitchen runs, we passed the network weights from A’s stint into B’s, but restarted the optimizer, learning-rate and reward-shaping schedules and parallel kitchens. All twelve sequential runs lost successful cooperation with A. We recorded about 262,000 steps of the cook’s own earlier play with A and tried rehearsing its earlier behavior during B. Here are the three-seed means on one pair, evaluated with the partner who had trained first.
 
-* **Replay (`CLEAR` vs. a `V-trace` control)** and **weight protection (`online EWC`)** worked well on a partly compatible pair (`wide (3, 4)`), where CLEAR kept both partners competent in **6/6** runs (vs. 4/6 for V-trace).
-* **On the severely conflicting pair (`wide (0, 4)`), both went 0/6 on immediate retention.** Replay and EWC did help the cook recover *faster* during retraining (e.g., CLEAR cut median recovery from `4.72M` to `1.98M` steps, and EWC raised the initial return by `+22.6` points), but the cook still walked back into `A`'s kitchen scoring deeply negative, and paid a small performance tax with `B` along the way.
+| A and then B | Sequential PPO | PPO with rehearsal | Joint practice |
+|---|---:|---:|---:|
+| 0 then 4, tested with 0 | −106.2 | 125.8 | 176.8 |
+| 4 then 0, tested with 4 | −146.0 | 121.2 | 174.5 |
 
-The takeaway from weights was clear: **immediate retention, recovery speed, and protecting the current partner don't move together.** *(I'll likely break out the full continual-learning experiments into a separate post; they open up a great question of their own about predicting which partnership a policy is about to forget.)*
+Rehearsal saved a lot of the earlier skill. In one run the cook also failed to acquire B, scoring only 17.5 with that partner. And because our training code restarted at the switch, the procedure itself marked the event. That is why we rebuilt the comparison with continuous training and kept both partners in the results. The continuous example above is from that later version.
 
-<!-- TODO: Add smoother bridge here explaining the pivot from 30M-step weight updates to the menu-of-10 notebook setup. -->
+### Was the old job easier to get back?
 
-## The Pivot: Memory in a Notebook
+We again compared A → B → A with C → B → A, this time as training histories. Both learners had trained equally long and had just finished with B. We ran each pair in both orders at three seeds, for six matched comparisons. An earlier stint with A **lowered** A’s first-return score in all six comparisons on wide (0, 4), by 43.5 points on average. It **raised** that score in all six on simple (0, 5), by 37.9. Neither pair showed a consistent direction in how quickly A reached its competence bar again. Training first with C also changed how easily the learner acquired B.
 
-Long 30M-step blocks test catastrophic forgetting in network weights. They don't answer the everyday question we started with: **if you work a single ordinary shift with someone, work with strangers in between, and then that person walks back in, can you remember what worked with *them*?**
+This is where my November 19 recap for Eugene started. I’d said I would look into V-trace, a way of correcting learning targets when training on actions generated by an older policy. That gave us a comparison for CLEAR, which mixes current play with replay from earlier encounters. Online elastic weight consolidation (EWC) took another approach. We told it when the partner switched so it could estimate which weights mattered for the old policy and penalize moving them during subsequent training.
 
-To isolate that question cleanly, we changed the task. Instead of updating the cook's weights, we froze cooking competence into a **menu of 10 pre-trained policies**. Every game in a lifetime followed a simple rhythm:
+We counted how often *both* partners still cleared their competence bars after training with B. Each column covers both orders and three seeds.
 
-1. Watch the teammate for a fixed **50-step opening**.
-2. Pick **one of the 10 menu responses** to finish the remaining 350 steps.
-3. Log the episode in a notebook: `(opening, chosen response, game score)`.
+| Training method | Compatible, simple (0, 7) | Partly compatible, wide (3, 4) | Conflicting, wide (0, 4) |
+|---|---:|---:|---:|
+| CLEAR | 6/6 | 6/6 | 0/6 |
+| V-trace control for CLEAR | 6/6 | 4/6 | 0/6 |
+| Online EWC | 6/6 | 6/6 | 0/6 |
+| Matched V-trace control for EWC | 6/6 | 5/6 | 0/6 |
 
-The cook only ever sees the score of the response it actually picked. We, as evaluators, can play out *all 10* continuations from that exact same 50-step opening. That single design choice gave us something we never had in full-game RL: the ability to pause at a single shift, edit one note in the agent's history, and measure the exact counterfactual cost in team points.
+The zeros hide something worth knowing about recovery. On wide (0, 4), EWC lifted A’s first-return score by **22.6 points** on average and reached A’s bar sooner in **5/6** comparisons. Even so, its first-return scores with A ranged from **−194 to −124** across the six runs. That’s a cook I could retrain more quickly and still dread working with on my first day back.
+
+A partner’s bar was 80% of its best score with our finite library of responses. CLEAR processed extra replay data for the same environment interaction. EWC got switch information and spent extra play estimating its penalty. Those details matter if you’re deciding what a cook can afford to do to save an old partnership. [V-trace](https://proceedings.mlr.press/v80/espeholt18a.html) · [CLEAR](https://papers.nips.cc/paper_files/paper/2019/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf) · [Elastic weight consolidation](https://doi.org/10.1073/pnas.1611835114)
+
+We followed the schedule idea further. On wide (1, 7), we gave one arm four earlier reunions, matching total practice with each partner and the final uninterrupted stretch with B. At the first return after that stretch, reunion practice added just **0.2 points** on average in one order and **2.3** in the other. The first seed alone had favored reunion practice by more than 20 points in both orders. We also tried qualifying learners for the same question in Hanabi. PPO passed eleven of twelve preliminary competence checks, missing the last required pass by 0.077 points. Under the rule we’d set, the Hanabi return experiment stopped there.
+
+We tried to carry the test to a second game, Hanabi. Before asking how much a card player forgot, we required evidence that the training recipe could learn each partner alone and both together. One-pass and four-pass V-trace each got 100 million turns per partner at seed 0. Neither reached either bar. Recurrent PPO did better. Across three seeds it passed eleven of twelve checks, and all three joint policies cleared both bars. The remaining solo run scored 13.832 against a bar of 13.909. We kept the predeclared qualification rule and stopped there. It was the September lower pot again, in a subtler form. We could report exactly how much cooperation the learner had acquired. A claim about forgetting in a second game would have needed the return experiment. [All Hanabi endpoints and margins (CSV)](/assets/returning-partners/tables/t9_hanabi.csv).
+
+These runs left me with a question about *prevention*. If I had a limited amount of rehearsal before the damage was done, which partnership would that practice actually save? Meanwhile the original Friday scenario had a timescale problem. Most newcomers won’t give you thirty million practice steps. They might give you one shift and, if it goes well, turn up again.
+### Sources and experiment records
+
+[Training recipes and continual-learning tables](/blog/returning-partners/continual-training-tables/) gives the per-seed returns, joint controls, threshold sweeps and compute. The learning rules come from [Espeholt et al., V-trace](https://proceedings.mlr.press/v80/espeholt18a.html), [Rolnick et al., CLEAR](https://papers.nips.cc/paper_files/paper/2019/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf) and [Kirkpatrick et al., EWC](https://doi.org/10.1073/pnas.1611835114).
+
 
 ---
 
-Prev: [1. Setting the Kitchen, and Why Memory Is Easy to Fake](/blog/returning-partners/setting-the-kitchen/) &middot; Next: [3. The Single-Decision Test: 200 vs. 60](/blog/returning-partners/single-decision-test/)
+[← One partner, four kitchens, eleven visitors](/blog/returning-partners/one-partner-four-kitchens/) &middot; [Series outline](/blog/returning-partners/) &middot; [Who usually works Fridays? →](/blog/returning-partners/who-works-fridays/)

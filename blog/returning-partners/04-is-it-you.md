@@ -1,64 +1,36 @@
 ---
 layout: post
-title: "4. Is It You, or Just Someone Like You?"
+title: "Would a look-alike’s notebook do?"
 permalink: /blog/returning-partners/is-it-you/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-By the end of Section 3, we had a learned agent that genuinely used linked history. When a familiar teammate returned, the agent relied on which past opening went with which outcome.
+Suppose you always put a plate beside the pot when you’re about to serve. So does somebody I worked with yesterday. If yesterday’s notes help me get out of your way at the right moment, that’s useful teamwork. How much extra is my *own* experience with you worth?
 
-That immediately raised the sharpest skeptical question of the entire project: **if two cooks open the game the same way and respond well to the same handoffs, why does the agent need *your* specific record at all?**
+We tested this with the hand-built retrieval rule that we knew could read the notes. We used separate calibration games to rank ten possible donors by how closely their 50-step openings resembled the returning partner’s. The ranking was fixed before we scored the choices. Then we held the cook’s past response choices constant and rebuilt the relevant entries from independent recordings of either the actual partner or the donor. That matters: a naturally collected donor notebook might contain a different set of responses, giving one cook the advantage of having tried something the other never had.
 
-## The Look-Alike Test
+On two groups of partners we’d already examined, the target’s own entries beat the nearest donor’s by **25.1** and **10.4** points per decision. We froze the procedure and trained ten new partners for a confirmation. Each partner counts equally in the table.
 
-To give the wrong notebook a fair shot, we stopped comparing a partner's own record only against a random stranger's. Instead, we used separate calibration games to rank a bank of other partners by how similar their 50-step openings looked to the returning teammate, and then handed the cook the **nearest look-alike's** genuine record.
-
-On two casts we had already inspected, the partner's own record beat the nearest look-alike by **+25.1 points** and **+10.4 points**. Then we froze the rule and trained ten brand-new partners for a clean confirmation test:
-
-| Record given to the cook (fresh confirmation cast) | Score |
+| What went in place of the regular’s earlier entries? | Team points |
 |---|---:|
-| Partner's **own** record | **65.9** |
-| **Nearest look-alike's** record | **58.4** |
-| **Random donor's** record | **25.2** |
-| **Hybrid** (target's own openings + look-alike's outcomes) | **66.0** |
+| Entries from that regular | 65.9 |
+| Entries from the nearest look-alike | 58.4 |
+| Entries from a random other partner | 25.2 |
+| Remove just the regular’s entries | 25.3 |
+| Regular’s openings with the look-alike’s scores | 66.0 |
 
-The punchline was humbling. On the untouched cast, the partner's own record led the nearest look-alike by **+7.5 points** (`[4.2, 11.4]`), falling short of the 10-point confirmation bar we had set in advance. Put another way, **borrowing a look-alike stranger's notebook recovered 82% of the advantage over a random donor**.
+The look-alike supplied **33.1** of the **40.6** points the cook gained by having this regular’s entries instead of removing them. That’s **82%**. The own record still led the nearest donor by **7.5 points [4.2, 11.4]**. We had specified ten points as the minimum difference we would confirm. The estimate missed ten and the interval extended above it, leaving the size of the residual advantage unresolved.
 
-Even more telling was the hybrid arm: keeping the returning teammate's own openings while plugging in the *look-alike's* outcomes scored **66.0**, effectively tying the own record. The remaining 7.5-point gap wasn't about secret individual quirks; it was mostly about how readily the donor's openings matched during retrieval.
+The last row surprised me for a different reason. On these ten partners, keeping the regular’s own openings as keys and substituting the donor’s scores gave essentially the same mean as using the own record. On an earlier group of ten, making *that same substitution* cost **20.7 points**. Sometimes a similar cook could supply good advice and the hard part was finding the right note. Sometimes the advice itself was worse. We made the substitutions in this order, scores first, openings second. We didn’t measure the reverse order. And a bigger bank of possible donors needn’t improve the advice: for one partner the closest-looking match among 29 supplied a record worth 49.1 points less than the closest of ten.
 
-*(One honest caveat: opening similarity isn't magic. When we expanded the donor bank, the closest-looking match for one partner (seed 76) actually supplied a record **49.1 points worse**. Two people can start a shift the same way and still need different things once the kitchen gets busy.)*
+This is why I’ve become careful about the word *you*. The cook can use your opening to find an earlier success. It can benefit from someone else’s experience if the two of you play alike. Our partners kept fixed policies across visits and never formed a new agreement with the cook. To ask what the two of us *worked out together*, I’d want a partner who could remember their half of the arrangement too. There’s a human precedent for the transfer question: Hawkins and colleagues had people develop descriptions for unfamiliar shapes and measured which descriptions carried over to other partners. [Hawkins et al., partner-to-partner transfer](https://arxiv.org/abs/2104.05857)
 
-<!-- TODO: Add your personal take here, e.g., whether the 82% look-alike recovery felt like a letdown or a useful reality check ("if two cooks play the same way, transferring experience between them is actually what you want a good teammate to do"). -->
+A donor was a deliberate substitution we made as evaluators. A cook on a real shift has a more immediate decision: somebody has just come through the door, and the notebook offers a confident suggestion. What does it cost to act on that suggestion when the person is a stranger?
+### Sources and experiment records
 
-## Style vs. Identity vs. Relationship
+For generalization of a convention to another partner, see [Hawkins et al., From partners to populations](https://arxiv.org/abs/2104.05857). [Download the donor substitutions for each partner (CSV)](/assets/returning-partners/tables/lookalike-by-partner.csv) or see [Notebook training recipes and results by seed](/blog/returning-partners/record-and-retrieval-tables/) for the primary and secondary donor banks.
 
-The look-alike result forced us to be much more precise about what our experiments actually proved. When a teammate returns, there are three very different things an agent might be relying on:
-
-* **Behaviour-keyed retrieval (style):** recognizing *how* someone plays from their opening and pulling up what worked with people who play like that.
-* **Individual identity:** knowing *who* this specific person is, even when their opening looks identical to someone else's.
-* **A relationship (shared agreement):** something the two of you worked out together, which requires *both* sides to remember the shared history.
-
-Because our Overcooked partners are frozen policies that never remember the cook, a true relationship is outside the experiment. And without deliberately constructed "twins" who open identically but need opposite responses, what we measured is **behaviour-keyed retrieval**, not individual-specific memory.
-
-This mirrors what cognitive science has found in humans. In **Hawkins et al. (2023)**, people who built conventions for abstract shapes in round-robin games carried much of that knowledge over to brand-new partners. And in **Collins & Koechlin (2012)**, when people encountered a previously learned strategy paired with a *brand-new* contextual cue, they recovered it just as fast as with its old cue, relying on outcomes to retrieve a stored playbook rather than needing the exact same label.
-
-## Keeping Scores Honest: The Newcomer Reversal
-
-One final check kept us from overclaiming how well these learned memory agents generalize to real teamwork.
-
-When we moved our imitation-trained students from validation to a brand-new cast of partners, their advantage *over* the opening-only reader went **up**. If we had only reported relative gains, the students would have looked stronger on the new cast.
-
-Look at the raw scores with strangers, though, and the story flips:
-
-* The students' absolute newcomer score actually **fell**, from **34.4 to 24.1**.
-* They only looked better relative to the opening-only reader because the reader cratered even harder, from **59.1 down to 19.8**.
-
-We saw the exact same trap when we tested a learned "trust rule" that decided, shift by shift, whether to rely on the student's memory or defer to the opening reader. Across three casts, that rule beat random switching at the same rate by **+3.4 to +4.7 points**, yet on the cast with the weak reader, it still finished **10.4 points below** simply leaving the student in charge.
-
-Relative gains over a baseline can hide a lot of sins. Whenever you evaluate partner memory, the raw team scores (both with regulars *and* with strangers) need to sit right beside the headline numbers.
-
-<!-- TODO: Optional brief closing thought transitioning into the wrap-up (what happened to drift + the three open questions). -->
 
 ---
 
-Prev: [3. The Single-Decision Test: 200 vs. 60](/blog/returning-partners/single-decision-test/) &middot; Next: [5. What Happened to Drift, and Three Questions Worth Pursuing](/blog/returning-partners/drift-and-open-questions/)
+[← One shift, two choices](/blog/returning-partners/single-decision-test/) &middot; [Series outline](/blog/returning-partners/) &middot; [What does remembering a regular cost a stranger? →](/blog/returning-partners/when-to-trust-the-notes/)
