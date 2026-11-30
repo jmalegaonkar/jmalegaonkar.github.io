@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Returning Partners: How Do You Know an AI Teammate Actually Remembers You?"
-password: "partners"  # delete this line to publish the post
+# password: "partners"  # uncomment to turn the password box back on
 ---
 
 Think about how effortlessly humans keep track of the people we work with. When you meet someone new, you start gauging how they operate almost immediately (how fast they move, what they prioritize, where they tend to get stuck) and you adjust your own behavior to match. More importantly, that model doesn't vanish when the shift ends. If you haven't worked with someone in a month, you don't start from scratch when they walk back in; you pull up a stored model of their habits.
