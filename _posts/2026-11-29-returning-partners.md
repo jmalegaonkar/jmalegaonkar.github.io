@@ -26,4 +26,4 @@ This post is the story of how we broke our own assumptions about partner memory,
 
 ---
 
-Next: [1. Setting the Kitchen, and Why Memory Is Easy to Fake](/blog/returning-partners/setting-the-kitchen/)
+Next: [Before the Kitchen: Sanity-Checking Memory in Toy Worlds](/blog/returning-partners/before-the-kitchen/)

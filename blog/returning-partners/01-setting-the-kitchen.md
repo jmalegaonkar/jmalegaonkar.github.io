@@ -69,4 +69,4 @@ Instead, this essentially confirmed what prior work on recurrent partner modelin
 
 ---
 
-Prev: [Introduction](/blog/returning-partners/)
+Prev: [Before the Kitchen: Sanity-Checking Memory in Toy Worlds](/blog/returning-partners/before-the-kitchen/) &middot; Next: [2. Two Ways to Remember: Weights vs. Notebooks](/blog/returning-partners/two-ways-to-remember/)
