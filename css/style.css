@@ -152,3 +152,28 @@ footer.site-footer {
     width: 130px;
   }
 }
+
+/* Tables (blog posts) */
+table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+th, td {
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+th {
+  border-bottom: 1px solid var(--text);
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}

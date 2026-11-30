@@ -23,3 +23,7 @@ Over a few months of experiments in Overcooked, we learned that partner memory i
 * Even when an agent genuinely relies on its past notes, borrowing a look-alike stranger's notes can recover **82%** of the benefit.
 
 This post is the story of how we broke our own assumptions about partner memory, the single-decision test we built to actually measure it, and the three questions we're left with.
+
+---
+
+Next: [1. Setting the Kitchen, and Why Memory Is Easy to Fake](/blog/returning-partners/setting-the-kitchen/)
