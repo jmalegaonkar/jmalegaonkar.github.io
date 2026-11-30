@@ -3,6 +3,7 @@ layout: post
 title: "Three experiments I still want to run"
 permalink: /blog/returning-partners/drift-and-open-questions/
 # password: "partners"  # uncomment to turn the password box back on
+published: false  # Section 3: delete this line to make the page public
 ---
 
 Our original intuition about drifting habits still makes sense to me: people really do change while you’re apart.

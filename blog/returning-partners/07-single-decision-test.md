@@ -83,4 +83,4 @@ Full training recipes, response readers, and per-seed results are in [Notebook t
 
 ---
 
-[← Who usually works Fridays?](/blog/returning-partners/who-works-fridays/) &middot; [Series outline](/blog/returning-partners/) &middot; [Would a look-alike’s notebook do? →](/blog/returning-partners/is-it-you/)
+[← Who usually works Fridays?](/blog/returning-partners/who-works-fridays/) &middot; [Series outline](/blog/returning-partners/){% comment %} &middot; [Would a look-alike’s notebook do? →](/blog/returning-partners/is-it-you/){% endcomment %}

@@ -44,23 +44,25 @@ All four rows are *replacements*, yet a silent observer nearly matched an origin
 
 ## How to read this series
 
-You can read straight through from the first kitchens to the open questions, or jump straight to the act you care about most.
+You can read straight through from the first kitchens to the open questions, or jump straight to the section you care about most.
 
-### Act I: Why Partner Memory Is Easy to Fake
+### Section 1: Why Partner Memory Is Easy to Fake
 1. [**Before the drift test, could both cooks do the job?**](/blog/returning-partners/first-kitchens/) — Why you can’t test memory until the team can actually deliver a dish, and how wiping memory can fool you.
 2. [**How long should a cook trust an old habit?**](/blog/returning-partners/before-the-kitchen/) — Stripping the problem down to toy games where names are given and stale memories have an exact price.
 3. [**What if A just misses one shift?**](/blog/returning-partners/setting-the-kitchen/) — Moving to OvercookedV2 and springing the `431 → 31 → 429` specialist illusion.
 4. [**One partner, four kitchens, eleven visitors**](/blog/returning-partners/one-partner-four-kitchens/) — How training distribution and kitchen geometry dictate generalization across the full cast.
 
-### Act II: Weights vs. Notebooks (and the Single-Decision Test)
+### Section 2: Weights vs. Notebooks (and the Single-Decision Test)
 5. [**Thirty million steps with someone else**](/blog/returning-partners/two-ways-to-remember/) — Testing memory in *weights* (`A → B → A` continual learning) with PPO, V-trace, CLEAR, and online EWC.
 6. [**Who usually works Fridays?**](/blog/returning-partners/who-works-fridays/) — Pivoting to a 10-policy menu and separating "knowing the roster" from remembering a specific shift.
 7. [**One shift, two choices**](/blog/returning-partners/single-decision-test/) — **The centerpiece:** re-pairing a single notebook entry (`200 vs. 60`), the leaderboard paradox, and the writer–reader swap.
 
-### Act III: Style, Identity, and What’s Next
+{% comment %} Section 3 hidden until ready: delete this line and the endcomment line below to show it
+### Section 3: Style, Identity, and What’s Next
 8. [**Would a look-alike’s notebook do?**](/blog/returning-partners/is-it-you/) — Borrowing a stranger’s notes recovers 82% of the gain, forcing a split between *style*, *identity*, and *relationship*.
 9. [**What does remembering a regular cost a stranger?**](/blog/returning-partners/when-to-trust-the-notes/) — Why relative gains over a weak baseline can hide falling absolute scores with newcomers.
 10. [**Three experiments I still want to run**](/blog/returning-partners/drift-and-open-questions/) — Why we paused drift, and the three concrete questions I’d pursue next.
+{% endcomment %}
 
 ### Appendix: Full Experimental Records & CSVs
 [September methods & tables](/blog/returning-partners/september-october-tables/) &middot; [October training runs & tables](/blog/returning-partners/october-training-tables/) &middot; [Continual-learning tables](/blog/returning-partners/continual-training-tables/) &middot; [Notebook training & retrieval tables](/blog/returning-partners/record-and-retrieval-tables/)

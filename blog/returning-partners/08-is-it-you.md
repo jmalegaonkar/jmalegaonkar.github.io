@@ -3,6 +3,7 @@ layout: post
 title: "Would a look-alike’s notebook do?"
 permalink: /blog/returning-partners/is-it-you/
 # password: "partners"  # uncomment to turn the password box back on
+published: false  # Section 3: delete this line to make the page public
 ---
 
 Suppose you always set a plate beside the pot right before serving. And suppose somebody I worked with yesterday does the exact same thing.

@@ -3,6 +3,7 @@ layout: post
 title: "What does remembering a regular cost a stranger?"
 permalink: /blog/returning-partners/when-to-trust-the-notes/
 # password: "partners"  # uncomment to turn the password box back on
+published: false  # Section 3: delete this line to make the page public
 ---
 
 Back in Part 3, we saw a cook whose returning regular benefited from carried memory—while the interrupting stranger paid for that persistence. The exact same tension showed up with our notebook students.
