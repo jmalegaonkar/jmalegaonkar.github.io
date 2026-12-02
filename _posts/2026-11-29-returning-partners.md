@@ -55,7 +55,9 @@ You can follow the series from the first kitchen experiments through the open qu
 ### Section 2: Weights vs. Notebooks (and the Single-Decision Test)
 5. [**Thirty million steps with someone else**](/blog/returning-partners/two-ways-to-remember/): Testing memory in *weights* (`A → B → A` continual learning) with PPO, V-trace, CLEAR, and online EWC.
 6. [**Who usually works Fridays?**](/blog/returning-partners/who-works-fridays/): Pivoting to a 10-policy menu and separating "knowing the roster" from remembering a specific shift.
+{% comment %} Chapter 7 hidden until ready: delete this line and the endcomment line below to show it
 7. [**One shift, two choices**](/blog/returning-partners/single-decision-test/): **The centerpiece:** re-pairing a single notebook entry (`200 vs. 60`), the leaderboard paradox, and the writer–reader swap.
+{% endcomment %}
 
 {% comment %} Section 3 hidden until ready: delete this line and the endcomment line below to show it
 ### Section 3: Style, Identity, and What’s Next

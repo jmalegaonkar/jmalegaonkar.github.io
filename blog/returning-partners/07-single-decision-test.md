@@ -2,14 +2,15 @@
 layout: post
 title: "One shift, two choices"
 permalink: /blog/returning-partners/single-decision-test/
+published: false  # delete this line to make the page public
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-Imagine keeping an index card for every shift you work. At the top is what your teammate did in the 50-step opening. Underneath is the response you picked and the score you earned together.
+Imagine keeping an index card for every shift. At the top, you jot down what your teammate did during the 50-step opening. Below that, you record the response you chose and the score you earned together.
 
-Now suppose response 4 has been paying well all week. Even if you completely forget *whom* you played with, trying response 4 again is a perfectly reasonable bet; you don’t even need to look at the top half of the card.
+Now suppose response 4 has worked well all week. Even if you forget *who* you played with, trying it again is a reasonable bet. You don’t need to look at the top half of the card at all.
 
-That is the exact trap we wanted to spring. With our 10-policy menu in place, we built a simple hand-crafted retrieval rule (combining a trained opening reader with similarity-weighted history) and scored it on late returns (at least five prior meetings with a regular, right after working with someone else) on a fresh cast of ten partners:
+That is the shortcut we wanted to test. Using our menu of 10 policies, we built a simple retrieval rule that combined a trained opening reader with similarity-weighted history. We evaluated it on late returns with a new cast of 10 partners. A late return meant the cook had met that regular at least five times before, then worked with someone else:
 
 | What the controller had on late returns | Points per game |
 |---|---:|
@@ -19,36 +20,38 @@ That is the exact trap we wanted to spring. With our 10-policy menu in place, we
 | Same retrieval rule, earlier choices/scores re-paired with other openings | 64.7 |
 
 Look at those two gaps:
-* **Pooling vs. intact retrieval (`+8.8` points):** Pooling already lets the cook track which responses generally pay. Keeping the right links adds another **8.8 points** on top of that.
-* **Intact vs. re-paired (`−18.8` points):** Deliberately attaching outcomes to the *wrong* openings hurts even more, because it actively misleads the retrieval rule.
+
+* **Pooling vs. intact retrieval (`+8.8` points):** Pooling lets the cook track which responses tend to earn high scores. Preserving the links between openings and outcomes adds another **8.8 points**.
+* **Intact vs. re-paired (`−18.8` points):** Pairing outcomes with the *wrong* openings hurts even more because it misleads the retrieval rule.
 
 ---
 
 ## 1. The single-decision fork: 200 vs. 60
 
-There is a subtle catch with comparing whole lifetimes: a different choice on shift 5 changes what gets written into the notebook on shift 6.
+There’s a catch when comparing whole lifetimes: a different choice on shift 5 changes what ends up in the notebook on shift 6.
 
-To isolate the link itself, we **replayed the exact same decision twice**. At each late return, we paused the game, froze the current 50-step opening and the genuine notebook, made a second copy with earlier `(response, score)` pairs re-paired to different openings, and scored both choices on the exact same shift. Only the genuine choice ever entered future history.
+To isolate the value of those links, we **replayed the same decision twice**. At each late return, we paused the game and held the 50-step opening and the genuine notebook fixed. Then we made a second copy of the notebook, re-pairing earlier responses and scores with different openings. We scored both choices on the same shift, but only the choice from the genuine notebook was added to the cook’s future history.
 
-The very first disagreement in the saved replay makes it concrete: the cook’s **seventh meeting with partner 61**:
+The first disagreement in the saved replay makes the comparison concrete. It came on the cook’s **seventh meeting with partner 61**:
+
 * With its **genuine cards**, the retrieval rule picked **response 3** and earned **200 points**.
 * With the **same cards re-paired**, it picked **response 8** and earned **60 points**, on the exact same game.
 
-Across **13,125 late returns** (1,200 lifetimes), keeping the links intact changed **39.9%** of choices and earned the retrieval rule **+19.19 extra points per return** (95% CI `17.69–20.64`).
+Across **13,125 late returns** from 1,200 lifetimes, preserving the links changed **39.9%** of the retrieval rule’s choices. It increased the score by **19.19 points per return** (95% CI `17.69–20.64`).
 
 ---
 
 ## 2. The leaderboard paradox
 
-Now for the real test: **could a trained RL or supervised cook read its own cards?**
+The bigger question was **whether a trained RL or supervised cook could use the links in its own notebook.**
 
-We trained 24 recurrent (GRU) and attention-based selectors using either PPO or score regression, including regression models shown what *all ten* responses would have earned during training.
+We trained 24 recurrent (GRU) and attention-based selectors using PPO or score regression. During training, some regression models also saw the scores *all 10* responses would have earned.
 
-If you only ran the standard memory-erasure test, you’d think they nailed it: **erasing the 12 regression learners’ records cost them 35–49 points** on late returns.
+By the standard memory-erasure test, the 12 regression learners seemed to rely on their records: **erasing them cost 35–49 points** on late returns.
 
-Then we re-paired their records. Across every single learner, scrambling which opening went with which outcome changed late-return scores by **less than half a point**. They weren’t reading the top half of the index cards. They were using their history as a slot-popularity tracker.
+But when we re-paired the records, the picture changed. For every learner, scrambling which opening went with which outcome changed late-return scores by **less than half a point**. The learners were not using the opening-to-outcome links. They were using their history to track which responses tended to score well overall.
 
-Still, maybe the learners had just collected lousy notebooks? To find out, we crossed the **writer** of the notebook with the **reader** at the exact same decision (for the 23 of 24 frozen learners that passed our CPU replay check):
+Perhaps the learners had simply collected poor notebooks. To test that, we swapped the notebook **writer** and **reader** at the exact same decision. We ran this test for the 23 of 24 frozen learners that passed our CPU replay check:
 
 | Who made the choice? | Whose notebook? | Points from intact links |
 |---|---|---:|
@@ -57,29 +60,30 @@ Still, maybe the learners had just collected lousy notebooks? To find out, we cr
 | Learned selector | Retrieval rule’s | **−0.35 to +0.73** |
 | Retrieval rule | Learner’s | **+14.16 to +16.71** |
 
-Every single one of those 23 learners collected a notebook the retrieval rule could read for **+14 to +17 points**. Yet handing the retrieval rule’s own notebook to the learners did almost nothing.
+For all 23 learners, the retrieval rule gained **14 to 17 points** when it read the learner’s notebook. But giving the learners the retrieval rule’s notebook had almost no effect on their scores.
 
-And here is the twist: **over the whole lifetime (which includes strangers as well as regulars), the plain PPO selectors scored 75.8–79.2 points per game, beating the retrieval rule’s 71.6.**
+**Across the full lifetime, including shifts with strangers and regular partners, the plain PPO selectors still scored 75.8–79.2 points per game, compared with 71.6 for the retrieval rule.**
 
-An agent can win the leaderboard, lose nearly 50 points when you wipe its memory, and still make almost zero use of *what worked with whom*.
+So a high overall score, or a drop after memory erasure, does not by itself show that an agent uses partner-specific experience. Here, scrambling the links barely changed performance.
 
 ---
 
 ## 3. It’s not an architecture limit
 
-Could an attention network *ever* learn to read the links? We trained attention students by **imitation** to copy the retrieval rule’s choices:
-* **Plain imitation** immediately gained **+19–20 points** from intact links on validation (adding explicitly re-paired training examples only nudged that by `+0.63`, 95% CI `−0.01 to 1.27`).
-* In a follow-up where students also saw the opening reader’s predictions, they gained **+20–25 points** from intact links on a brand-new cast.
+Could an attention network learn to use the links? We trained attention-based students to **imitate** the retrieval rule’s choices:
 
-So the architecture can read the cards just fine. Why PPO and score regression settle for slot popularity instead is still an open question.
+* With **plain imitation**, students gained **19–20 points** from intact links on validation. Adding explicitly re-paired training examples changed the gain by only `0.63` points (95% CI `−0.01 to 1.27`).
+* In a follow-up, students also received the opening reader’s predictions. On a new cast of partners, intact links improved their scores by **20–25 points**.
 
-*(Similar dissociations show up in language agents too: [Min et al. (2022)](https://aclanthology.org/2022.emnlp-main.759/) found in-context demonstrations still helped when labels were randomized, and [Gao et al.](https://arxiv.org/abs/2609.05279) tested transplanting a teammate’s notebook from another team onto a replacement agent, which helped in one seat and hurt in the other.)*
+The architecture was capable of using the links. Why PPO and score regression instead learned to track generally successful responses remains an open question.
 
-That brought us to the sharpest skeptical question of the whole project: **if somebody else opens a shift just like you and likes the same division of labor, and their notes buy me the same 200-point dinner, what have I actually learned about *you*?**
+*(Similar gaps have been reported in language agents. [Min et al. (2022)](https://aclanthology.org/2022.emnlp-main.759/) found that in-context demonstrations still helped when labels were randomized. [Gao et al.](https://arxiv.org/abs/2609.05279) studied transferring a teammate’s notebook from one team to a replacement agent, with different effects depending on the seat.)*
+
+This left us with a central question: **if another partner behaves the same way and their notes lead to the same score, what has the agent learned about *this particular* partner?**
 
 ### Sources and experiment records
 
-Full training recipes, response readers, and per-seed results are in [Notebook training recipes and results by seed](/blog/returning-partners/record-and-retrieval-tables/). [Download the single-decision replay by partner (CSV)](/assets/returning-partners/tables/same-decision-partners-114.csv). The student-own-history imitation stage follows [Ross, Gordon & Bagnell (2011), DAgger](https://proceedings.mlr.press/v15/ross11a.html).
+Full training recipes, response readers, and per-seed results are available in ["Notebook Training Recipes and Results by Seed."](/blog/returning-partners/record-and-retrieval-tables/) The single-decision replay by partner is available as a [CSV](/assets/returning-partners/tables/same-decision-partners-114.csv). The student own-history imitation stage follows [Ross, Gordon, and Bagnell (2011), DAgger](https://proceedings.mlr.press/v15/ross11a.html).
 
 ---
 

@@ -448,4 +448,4 @@ The CSVs use the saved readers’ measure names. “after” is a late return af
 
 ### Sources and further reading
 
-These are the reported comparisons and saved panel evaluations for studies 73 and 91–120 as identified above. For the rationale for collecting histories under a student’s own actions, see [Ross, Gordon & Bagnell, dataset aggregation in imitation learning](https://proceedings.mlr.press/v15/ross11a.html). [The same-decision experiment](/blog/returning-partners/single-decision-test/).
+These are the reported comparisons and saved panel evaluations for studies 73 and 91–120 as identified above. For the rationale for collecting histories under a student’s own actions, see [Ross, Gordon & Bagnell, dataset aggregation in imitation learning](https://proceedings.mlr.press/v15/ross11a.html).{% comment %} [The same-decision experiment](/blog/returning-partners/single-decision-test/).{% endcomment %}

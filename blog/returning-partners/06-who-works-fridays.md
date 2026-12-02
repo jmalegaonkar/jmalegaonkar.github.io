@@ -75,4 +75,4 @@ For type-based policy reuse, see [Barrett et al., "Making Friends on the Fly."](
 
 ---
 
-[← Thirty million steps with someone else](/blog/returning-partners/two-ways-to-remember/) &middot; [Series outline](/blog/returning-partners/) &middot; [One shift, two choices →](/blog/returning-partners/single-decision-test/)
+[← Thirty million steps with someone else](/blog/returning-partners/two-ways-to-remember/) &middot; [Series outline](/blog/returning-partners/){% comment %} &middot; [One shift, two choices →](/blog/returning-partners/single-decision-test/){% endcomment %}
