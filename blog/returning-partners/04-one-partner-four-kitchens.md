@@ -4,19 +4,20 @@ title: "One partner, four kitchens, eleven visitors"
 permalink: /blog/returning-partners/one-partner-four-kitchens/
 ---
 
-In the last post, a single specialist gave us a dramatic-looking `431 → 31 → 429` reunion curve that completely fell apart once we checked the substitute from a fresh start (`31.9`). 
+In the last post, one specialist produced a striking `431 → 31 → 429` reunion curve. But when we tested the substitute from a fresh start, the score was `31.9`, which changed how we interpreted that result.
 
-In hindsight, that wasn’t surprising at all. It was a **training-distribution problem**, not a memory phenomenon. To see just how much the training partner and the kitchen layout itself dictate everything, we ran the full sweep: **2 training partners × 4 kitchens × 3 recurrent models = 24 specialists**, then invited all eleven scripted visitors in for a shift.
+In hindsight, the result pointed to a **training-distribution problem**, not a memory effect. To test how much the training partner and kitchen layout mattered, we ran a full sweep: **2 training partners × 4 kitchens × 3 recurrent models = 24 specialists**. We then tested each one with all eleven scripted visitors.
 
 ---
 
 ## The setup: 24 specialists and 11 visitors
 
-We trained two sets of cooks for **35 million environment steps** each (sparse game rewards only: +20 for a correct soup, −20 for a wrong one, no shaping or demonstrations):
+We trained two sets of cooks for **35 million environment steps** each. They received only sparse game rewards: +20 for a correct soup and −20 for a wrong one, with no reward shaping or demonstrations.
+
 * **The `onion_bot` specialists:** trained only with a partner that fills pots and never touches a plate or delivery.
 * **The `all_rounder` specialists:** trained only with a generalist that can do the whole job.
 
-Across four OvercookedV2 layouts (`asymm_advantages`, `cramped_room`, `coord_ring`, `counter_circuit`), we trained three architectures: **Recurrent PPO** (observation only), **RL²** (adds previous action, reward, and episode-start flag), and **MeLIBA** (adds a learned latent belief predicting the partner’s next action), keeping recurrent memory alive across nine 400-step games per lifetime. Then we froze the weights and tested each specialist fresh against all eleven cast members:
+We trained three architectures across four OvercookedV2 layouts: `asymm_advantages`, `cramped_room`, `coord_ring`, and `counter_circuit`. The models were **Recurrent PPO**, which used observations only; **RL²**, which also received the previous action, reward, and episode-start flag; and **MeLIBA**, which added a learned latent belief to predict the partner’s next action. Recurrent memory carried across nine 400-step games in each lifetime. We then froze the weights and tested every specialist from a fresh state against all eleven partners:
 
 | Visitor | Routine |
 | --- | --- |
@@ -33,8 +34,8 @@ Across four OvercookedV2 layouts (`asymm_advantages`, `cramped_room`, `coord_rin
 
 Testing all 24 specialists against all 11 visitors (32 fresh games per cell) made two things immediately clear:
 
-* **Who you train with determines whether you even get off the ground.** Because `all_rounder` delivers soups on its own, its specialists got reward signal from step one and learned on all four layouts. With `onion_bot`, the cook had to discover plating and delivering from scratch under sparse rewards, so on `coord_ring`, plain Recurrent PPO scored **0.0** even with its own partner, and on `counter_circuit`, *all three* `onion_bot` specialists scored **0.0**.
-* **Kitchen geometry is a double-edged sword.** On open layouts like `asymm_advantages` and `cramped_room`, a single cook can cover a lot of ground on its own, and both specialists generalized to any partner whose job overlapped (`lefty`, `righty`, `loner`, `shadow`) while collapsing on partners that never cook (`deliver_bot`, `plater`, `soup_snatcher`, `passer`). On harder layouts like `coord_ring` and `counter_circuit`, layout exploration under sparse rewards becomes the bottleneck long before partner memory ever enters the picture.
+* **The training partner determined whether a cook could get started at all.** Because `all_rounder` delivered soups independently, those specialists received a reward signal from the first step and learned on all four layouts. With `onion_bot`, the cook had to learn plating and delivery from scratch using sparse rewards. On `coord_ring`, plain Recurrent PPO scored **0.0** even with its training partner. On `counter_circuit`, *all three* `onion_bot` specialists scored **0.0**.
+* **Kitchen layout mattered too.** In the more open `asymm_advantages` and `cramped_room` layouts, one cook could handle much of the work alone. Both specialist types generalized to partners with overlapping roles, such as `lefty`, `righty`, `loner`, and `shadow`, but struggled with partners that never cooked, such as `deliver_bot`, `plater`, `soup_snatcher`, and `passer`. In `coord_ring` and `counter_circuit`, sparse rewards made learning the layout itself the main challenge, before partner memory became relevant.
 
 <details markdown="1">
 <summary>Full first-meeting tables across all four layouts (24 specialists × 11 visitors)</summary>
@@ -109,12 +110,13 @@ Testing all 24 specialists against all 11 visitors (32 fresh games per cell) mad
 
 ---
 
-## 2. Across all 24 specialists, memory plays zero role in the switch
+## 2. Across all 24 specialists, memory played no role in the switch
 
-When we ran the `A → A → B → A` interruption test on every single one of those 24 specialists, alongside `B fresh` (memory wiped) and `B matched` (after two strangers), the exact same pattern held everywhere:
-* `B after A` scored within a few points of `B fresh` in every row.
-* `A` snapped back to its usual score immediately, not because of memory, but because the specialist’s fixed routine fit `A`.
-* Even across **nine consecutive shifts** with `A`, every curve was completely flat whether memory was carried or wiped at each shift boundary.
+We ran the `A → A → B → A` interruption test on all 24 specialists. We also tested `B` from a fresh state, with memory wiped, and after two strangers. The same pattern appeared in every case:
+
+* In every row, `B` scored within a few points after `A` and from a fresh start.
+* When `A` returned, scores immediately returned to their usual level. The specialist’s fixed routine fit `A`, so this was not evidence of memory.
+* Even over **nine consecutive shifts** with `A`, scores stayed flat whether the agent carried its memory across shifts or had it wiped at each boundary.
 
 <details markdown="1">
 <summary>All 24 interrupted-shift rows (`A → A → B → A` vs. fresh and matched `B`)</summary>
@@ -154,9 +156,9 @@ When we ran the `A → A → B → A` interruption test on every single one of t
 
 ## 3. What changes when training itself includes strangers?
 
-In a sister experiment, we broke the single-partner bubble: each nine-game training lifetime drew a *different* partner, keeping the same 35M-step budget. Now the cook had a real reason to pay attention to who was in the kitchen.
+In a related experiment, we moved beyond training with a single partner. Each nine-game training lifetime included a *different* partner, while keeping the same 35-million-step budget. This gave the cook a reason to pay attention to who was in the kitchen.
 
-Testing on held-out partners in `cramped_room`, **MeLIBA** finally showed a genuine partner-specific return gain across all three training seeds (**+13.8, +20.9, and +11.2 points** above carrying memory on an equally late first meeting). And the interrupting substitute paid for that persistence, losing **12.7 to 28.8 points** compared to meeting the cook fresh. Scaling the budget 3× to 105M steps raised MeLIBA’s first-meeting competence from **89.9 to 144.1** while still preserving a **+9.6-point** return-specific gain.
+On held-out partners in `cramped_room`, **MeLIBA** showed a partner-specific gain when a partner returned across all three training seeds: **+13.8, +20.9, and +11.2 points** compared with carrying memory into an equally late first meeting. The interrupting substitute also paid a cost for that persistence, scoring **12.7 to 28.8 points** lower than when meeting the cook in a fresh state. When we tripled the budget to 105 million steps, MeLIBA’s first-meeting score rose from **89.9 to 144.1**, while retaining a **+9.6-point** return-specific gain.
 
 <details markdown="1">
 <summary>Mixed-lifetime sweep and replicated MeLIBA fits (held-out partners)</summary>
@@ -180,9 +182,9 @@ Testing on held-out partners in `cramped_room`, **MeLIBA** finally showed a genu
 
 ## Why we moved beyond scripted bots
 
-By the end of these sweeps, the ceiling was obvious: our scripted partners gave away their jobs too quickly, and too many of them could be handled by the exact same response.
+By the end of these sweeps, we could see the limits of scripted partners. Their roles were often easy to infer, and the same strategy worked against too many of them.
 
-To really stress-test whether an agent can remember one teammate after working with another, we needed partners that weren’t hand-coded: partners trained independently by reinforcement learning, with genuinely conflicting conventions. And we wanted to test what happens when the interruption isn’t just one shift, but **thirty million steps of learning a new job**.
+To test whether an agent could remember one teammate after working with another, we needed partners that were not hand-coded. We trained them independently with reinforcement learning so they could develop genuinely conflicting conventions. We also wanted to study a longer interruption, one in which the agent spent **thirty million steps learning to work with someone new**.
 
 ### Sources and further reading
 
