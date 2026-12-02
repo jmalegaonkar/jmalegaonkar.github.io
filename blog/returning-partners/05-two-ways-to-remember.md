@@ -5,15 +5,15 @@ permalink: /blog/returning-partners/two-ways-to-remember/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-So far, our `A → B → A` tests kept the cook’s weights frozen and asked what survived in its recurrent hidden state across a single shift. Now we flipped the regime completely: **what if the cook keeps learning while `A` is away?**
+So far, our `A → B → A` tests kept the cook’s weights fixed and asked what its recurrent hidden state retained across a single shift. Now we changed the setup: **what happens when the cook keeps learning while `A` is away?**
 
-Instead of one shift, each letter now meant **30 million environment steps of training** (across 256 parallel kitchens). Partners `A` and `B` were no longer hand-coded bots; they were independently trained RL policies with fixed, genuinely conflicting conventions. Our learner kept updating the exact same network and optimizer continuously across `A → B → A` with no phase restarts and no partner labels. Once it finished with `B`, we froze the weights, wiped the recurrent state, and dropped it into fresh 400-step games with `A` to see what survived in the weights themselves.
+Here, each letter represented **30 million environment steps of training** across 256 parallel kitchens, rather than a single shift. Partners `A` and `B` were independently trained RL policies, not hand-coded bots, and they followed genuinely conflicting conventions. The learner continuously updated the same network and optimizer across `A → B → A`, with no phase restarts or partner labels. After training with `B`, we froze the weights, reset the recurrent state, and tested the cook in fresh 400-step games with `A`. This let us measure what remained in the weights themselves.
 
 ---
 
 ## 1. Catastrophic forgetting in cooperation
 
-On a conflicting pair on the wide layout (`wide (0, 4)`), a single PPO learner’s scores flipped completely between stints (wrong deliveries can push scores deeply negative):
+On the `wide (0, 4)` layout, we trained a single PPO learner with a pair of partners whose conventions conflicted. Its scores swung sharply between training stints. Wrong deliveries can push scores far below zero:
 
 | When we stopped training | Score with `A` | Score with `B` |
 |---|---:|---:|
@@ -21,34 +21,36 @@ On a conflicting pair on the wide layout (`wide (0, 4)`), a single PPO learner�
 | After another 30M with `B` | **−116.9** | **184.9** |
 | After another 30M back with `A` | **198.4** | −158.0 |
 
-Either job was completely learnable. Every time the cook mastered the new teammate, the old teammate had a miserable shift.
+The cook could learn either partner’s role. But when it learned to work with the new partner, its performance with the previous one fell sharply.
 
-Was the network simply too small to hold both? Not at all. On `wide (1, 7)`, training with `A` and `B` intermixed for 60M steps scored **167–192** across both partners and seeds. With the exact same total practice split into two sequential blocks, the earlier partner collapsed to **6–49**. (On the harsher `(0, 4)` pair, even joint training was tough: only 1 of 3 joint runs cleared both bars at 90M steps.) The bottleneck wasn't capacity; it was the order of experience.
+Was the network too small to support both partners? The results suggest otherwise. On `wide (1, 7)`, interleaving training with `A` and `B` for 60 million steps produced scores of **167–192** across both partners and seeds. With the same amount of practice split into two sequential blocks, scores with the earlier partner fell to **6–49**. The more difficult `(0, 4)` pair was challenging even with joint training: at 90 million steps, only one of three runs cleared both competence bars. The order of experience mattered, though the harder pair also shows that training both partners remained difficult.
 
-*(Why we insisted on continuous training: in our first wide-kitchen runs, we passed weights from `A` to `B` but restarted the optimizer, learning-rate, and shaping schedules. All 12 sequential runs forgot `A`, and rehearsing ~262k steps of `A`’s play during `B` saved most of it, lifting `0 → 4` from **−106.2** to **125.8** and `4 → 0` from **−146.0** to **121.2**, vs. ~175 for joint practice. But restarting schedules implicitly signaled the partner switch, and one rehearsal run failed to learn `B` at all (`17.5`). Rebuilding everything as a truly continuous learner kept the comparison honest.)*
+*(Why insist on continuous training? In our first wide-kitchen runs, we transferred the weights from `A` to `B` but restarted the optimizer, learning-rate, and shaping schedules. All 12 sequential runs forgot `A`. Rehearsing about 262,000 steps of `A`’s play during `B`’s stint preserved much of that performance: scores rose from **−106.2** to **125.8** for `0 → 4`, and from **−146.0** to **121.2** for `4 → 0`, compared with about 175 under joint training. But restarting the schedules may have signaled the partner switch, and one rehearsal run failed to learn `B` at all, scoring `17.5`. We rebuilt the experiment as continuous training to make the comparison more controlled.)*
 
 ---
 
-## 2. Does having met `A` before at least help you relearn faster?
+## 2. Does having worked with `A` before help the cook relearn faster?
 
-Even if a cook forgets `A` on day one back, surely having worked with `A` before makes it easier to pick back up?
+Even if the cook performs poorly when `A` first returns, might its earlier experience with `A` help it relearn the partnership more quickly?
 
-To test that, we ran our matched-history control again, this time comparing `A → B → A` against `C → B → A` across 30M-step training histories (six matched runs per pair: both orders × three seeds):
-* On `wide (0, 4)`, an earlier stint with `A` actually **lowered** `A`’s first-return score in all 6 comparisons, by **43.5 points** on average.
-* On `simple (0, 5)`, it **raised** the first-return score in all 6 comparisons, by **37.9 points**.
+To test this, we ran the matched-history control again. We compared `A → B → A` with `C → B → A` across training histories of 30 million steps per phase, using six matched runs for each pair: both orders and three seeds.
+
+* On `wide (0, 4)`, prior training with `A` **lowered** its first-return score in all six comparisons, by an average of **43.5 points**.
+* On `simple (0, 5)`, prior training with `A` **raised** the first-return score in all six comparisons, by an average of **37.9 points**.
 * Neither pair showed a consistent advantage in how fast the cook recovered to `A`’s competence bar.
 
-Prior experience with `A` didn't reliably buy you a faster comeback, and sometimes it left you in a deeper hole.
+Prior experience with `A` did not reliably help the cook recover faster. In some cases, its first return was worse.
 
 ---
 
 ## 3. Throwing continual-learning fixes at the problem
 
 Next, we tested two standard continual-learning remedies against matched **V-trace** controls ([Espeholt et al., 2018](https://proceedings.mlr.press/v80/espeholt18a.html)):
-* **CLEAR** ([Rolnick et al., 2019](https://papers.nips.cc/paper_files/paper/2019/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf)): mixes live play with replay from earlier encounters and a behavior-preservation loss (processing extra replay data per interaction).
-* **Online EWC** ([Kirkpatrick et al., 2017](https://doi.org/10.1073/pnas.1611835114)): given explicit switch announcements and extra play to estimate Fisher information, penalizes moving weights that mattered for the old partner.
 
-We counted how often *both* partners still cleared their competence bars (80% of each partner's library best) right after finishing `B`:
+* **CLEAR** ([Rolnick et al., 2019](https://papers.nips.cc/paper_files/paper/2019/file/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Paper.pdf)) combines live play with replay from earlier encounters and a loss that encourages the agent to preserve its previous behavior. It also processes extra replay data during training.
+* **Online EWC** ([Kirkpatrick et al., 2017](https://doi.org/10.1073/pnas.1611835114)) penalizes changes to weights that mattered for the previous partner. In our setup, it received explicit announcements when partners switched and extra play to estimate Fisher information.
+
+After training with `B`, we counted how often the cook still met *both* partners’ competence bars. Each bar was set at 80% of that partner’s best score in the library:
 
 | Training method | Compatible: `simple (0, 7)` | Partly compatible: `wide (3, 4)` | Conflicting: `wide (0, 4)` |
 |---|---:|---:|---:|
@@ -57,21 +59,21 @@ We counted how often *both* partners still cleared their competence bars (80% of
 | **Online EWC** | 6/6 | **6/6** | **0/6** |
 | V-trace control (for EWC) | 6/6 | 5/6 | 0/6 |
 
-On the partly compatible pair, both replay and weight protection worked cleanly. On the severely conflicting pair, **every single method went 0/6 on immediate retention.**
+On the partly compatible pair, both replay and weight protection preserved performance. On the severely conflicting pair, **none of the methods retained both partners above their competence bars in any of the six runs.**
 
-Those zeros hide an important split, though. On `wide (0, 4)`, EWC lifted `A`’s first-return score by **+22.6 points** on average and recovered to `A`’s bar faster in **5/6** runs. Yet its first-return scores still ranged from **−194 to −124**. That is a cook you can retrain more quickly and still dread working with on your first day back.
+The zero retention rate hides a difference between methods. On `wide (0, 4)`, EWC improved `A`’s first-return score by **22.6 points** on average and reached `A`’s competence bar faster in **five of six** runs. But first-return scores still ranged from **−194 to −124**. EWC helped the cook recover, but its performance with `A` remained poor at first.
 
-*(Two quick sanity checks we also ran before moving on: giving a cook **four earlier reunions** on `wide (1, 7)` (matching total practice and the final stretch with `B`) barely moved the needle, adding just **+0.2** and **+2.3 points** on average despite seed 0 alone looking promising at +20. We also tried carrying this test to a second game, **Hanabi**, but under our predeclared qualification rule (requiring solo and joint competence before testing forgetting), V-trace failed to qualify and recurrent PPO passed 11 of 12 checks, missing the last solo bar by **0.077 points** (`13.832` vs. `13.909`), so we stopped there rather than overclaiming. [Hanabi CSV](/assets/returning-partners/tables/t9_hanabi.csv).)*
+*(Two additional checks: On `wide (1, 7)`, we gave the cook **four earlier reunions** while matching total practice and the final stretch with `B`. The effect was small, adding an average of **0.2** and **2.3 points**, despite a promising +20 result for seed 0 alone. We also tried the test in **Hanabi**. Under our predeclared qualification rule, which required solo and joint competence before testing forgetting, V-trace did not qualify. Recurrent PPO passed 11 of 12 checks, missing the final solo threshold by **0.077 points** (`13.832` versus `13.909`). We stopped there rather than draw a broader conclusion. The Hanabi results are available in the [CSV](/assets/returning-partners/tables/t9_hanabi.csv).)*
 
 ---
 
 ## The timescale problem
 
-These continual-learning runs left me with a great question about *prevention*: if you only have a limited rehearsal budget, which partnership is actually worth saving?
+These continual-learning runs left us with a practical question: if rehearsal time is limited, which partnership should we prioritize preserving?
 
-More importantly, they exposed a **timescale problem** with our original Friday-night scenario. Most real teammates won’t give you 30 million practice steps. They’ll give you **one shift**, and if it goes well, they’ll show up again next week.
+They also exposed a **mismatch in timescale**. Most real teammates will not give an AI 30 million practice steps. They will work **one shift**, then perhaps return the following week.
 
-To test *that* kind of memory, we had to step out of network weights and give the cook a notebook.
+To study memory on that timescale, we moved beyond what the network weights retained and gave the cook a notebook.
 
 ### Sources and experiment records
 
