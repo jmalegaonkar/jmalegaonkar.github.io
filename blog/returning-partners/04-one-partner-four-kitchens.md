@@ -6,7 +6,7 @@ permalink: /blog/returning-partners/one-partner-four-kitchens/
 
 In the last post, a single specialist gave us a dramatic-looking `431 → 31 → 429` reunion curve that completely fell apart once we checked the substitute from a fresh start (`31.9`). 
 
-In hindsight, that wasn’t surprising at all—it was a **training-distribution problem**, not a memory phenomenon. To see just how much the training partner and the kitchen layout itself dictate everything, we ran the full sweep: **2 training partners × 4 kitchens × 3 recurrent models = 24 specialists**, then invited all eleven scripted visitors in for a shift.
+In hindsight, that wasn’t surprising at all. It was a **training-distribution problem**, not a memory phenomenon. To see just how much the training partner and the kitchen layout itself dictate everything, we ran the full sweep: **2 training partners × 4 kitchens × 3 recurrent models = 24 specialists**, then invited all eleven scripted visitors in for a shift.
 
 ---
 
@@ -16,7 +16,7 @@ We trained two sets of cooks for **35 million environment steps** each (sparse g
 * **The `onion_bot` specialists:** trained only with a partner that fills pots and never touches a plate or delivery.
 * **The `all_rounder` specialists:** trained only with a generalist that can do the whole job.
 
-Across four OvercookedV2 layouts (`asymm_advantages`, `cramped_room`, `coord_ring`, `counter_circuit`), we trained three architectures—**Recurrent PPO** (observation only), **RL²** (adds previous action, reward, and episode-start flag), and **MeLIBA** (adds a learned latent belief predicting the partner’s next action)—keeping recurrent memory alive across nine 400-step games per lifetime. Then we froze the weights and tested each specialist fresh against all eleven cast members:
+Across four OvercookedV2 layouts (`asymm_advantages`, `cramped_room`, `coord_ring`, `counter_circuit`), we trained three architectures: **Recurrent PPO** (observation only), **RL²** (adds previous action, reward, and episode-start flag), and **MeLIBA** (adds a learned latent belief predicting the partner’s next action), keeping recurrent memory alive across nine 400-step games per lifetime. Then we froze the weights and tested each specialist fresh against all eleven cast members:
 
 | Visitor | Routine |
 | --- | --- |
@@ -33,7 +33,7 @@ Across four OvercookedV2 layouts (`asymm_advantages`, `cramped_room`, `coord_rin
 
 Testing all 24 specialists against all 11 visitors (32 fresh games per cell) made two things immediately clear:
 
-* **Who you train with determines whether you even get off the ground.** Because `all_rounder` delivers soups on its own, its specialists got reward signal from step one and learned on all four layouts. With `onion_bot`, the cook had to discover plating and delivering from scratch under sparse rewards—so on `coord_ring`, plain Recurrent PPO scored **0.0** even with its own partner, and on `counter_circuit`, *all three* `onion_bot` specialists scored **0.0**.
+* **Who you train with determines whether you even get off the ground.** Because `all_rounder` delivers soups on its own, its specialists got reward signal from step one and learned on all four layouts. With `onion_bot`, the cook had to discover plating and delivering from scratch under sparse rewards, so on `coord_ring`, plain Recurrent PPO scored **0.0** even with its own partner, and on `counter_circuit`, *all three* `onion_bot` specialists scored **0.0**.
 * **Kitchen geometry is a double-edged sword.** On open layouts like `asymm_advantages` and `cramped_room`, a single cook can cover a lot of ground on its own, and both specialists generalized to any partner whose job overlapped (`lefty`, `righty`, `loner`, `shadow`) while collapsing on partners that never cook (`deliver_bot`, `plater`, `soup_snatcher`, `passer`). On harder layouts like `coord_ring` and `counter_circuit`, layout exploration under sparse rewards becomes the bottleneck long before partner memory ever enters the picture.
 
 <details markdown="1">
@@ -111,7 +111,7 @@ Testing all 24 specialists against all 11 visitors (32 fresh games per cell) mad
 
 ## 2. Across all 24 specialists, memory plays zero role in the switch
 
-When we ran the `A → A → B → A` interruption test on every single one of those 24 specialists—alongside `B fresh` (memory wiped) and `B matched` (after two strangers)—the exact same pattern held everywhere:
+When we ran the `A → A → B → A` interruption test on every single one of those 24 specialists, alongside `B fresh` (memory wiped) and `B matched` (after two strangers), the exact same pattern held everywhere:
 * `B after A` scored within a few points of `B fresh` in every row.
 * `A` snapped back to its usual score immediately, not because of memory, but because the specialist’s fixed routine fit `A`.
 * Even across **nine consecutive shifts** with `A`, every curve was completely flat whether memory was carried or wiped at each shift boundary.
@@ -174,7 +174,7 @@ Testing on held-out partners in `cramped_room`, **MeLIBA** finally showed a genu
 
 </details>
 
-*(For the full multi-architecture sweep—including identity cues, transformers, and `PLASTIC-Policy` baselines—see the [October training tables](/blog/returning-partners/october-training-tables/).)*
+*(For the full multi-architecture sweep, including identity cues, transformers, and `PLASTIC-Policy` baselines, see the [October training tables](/blog/returning-partners/october-training-tables/).)*
 
 ---
 
@@ -182,7 +182,7 @@ Testing on held-out partners in `cramped_room`, **MeLIBA** finally showed a genu
 
 By the end of these sweeps, the ceiling was obvious: our scripted partners gave away their jobs too quickly, and too many of them could be handled by the exact same response.
 
-To really stress-test whether an agent can remember one teammate after working with another, we needed partners that weren’t hand-coded—partners trained independently by reinforcement learning, with genuinely conflicting conventions. And we wanted to test what happens when the interruption isn’t just one shift, but **thirty million steps of learning a new job**.
+To really stress-test whether an agent can remember one teammate after working with another, we needed partners that weren’t hand-coded: partners trained independently by reinforcement learning, with genuinely conflicting conventions. And we wanted to test what happens when the interruption isn’t just one shift, but **thirty million steps of learning a new job**.
 
 ### Sources and further reading
 

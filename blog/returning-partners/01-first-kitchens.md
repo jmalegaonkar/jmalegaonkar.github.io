@@ -4,13 +4,13 @@ title: "Before the drift test, could both cooks do the job?"
 permalink: /blog/returning-partners/first-kitchens/
 ---
 
-Before you can ask whether an AI teammate remembers you, you have to answer a much more embarrassing question: **can it even finish a dish?**
+Before asking whether an AI teammate remembers you, we first needed to know whether it could reliably **finish a dish**.
 
-When we started turning "someone whose habits change" into an actual Overcooked teammate, we hit a wall almost immediately. It is surprisingly hard to build partners that actually give a learner something worth remembering.
+When we set out to turn "someone whose habits change" into a playable Overcooked teammate, we hit a wall almost immediately. It turns out that building partners who give a learner something worth remembering is harder than it sounds.
 
-We started with scripted planners—each defined by eleven preferences over kitchen events (filling pots, using counters, delivering soup, sticking to one side of the room)—so we could keep a partner’s identity fixed while varying their habits. We also tried training partners with RL, which produced a classic reward-hacking headache: reward a cook for pickups and drops, and it happily spends the shift picking an onion up and putting it right back down. Even after patching that, we still had to make sure both cooks actually had a distinct job to do.
+We began with scripted planners, each with eleven preferences about kitchen events: filling pots, using counters, delivering soup, or sticking to one side of the room. That let us hold a partner’s identity steady while changing their habits. We also tried training partners with RL, and ran into a classic reward-hacking headache: reward a cook for pickups and drops, and it may spend the whole shift picking up an onion and putting it right back down. Fixing that still left us with another challenge: making sure both cooks had a distinct job to do.
 
-Once we had a working cast, we ran our first memory tests—and immediately ran into three ways a kitchen experiment can fool you.
+Once we had a set of partners that worked, we ran our first memory tests. The results revealed three ways a kitchen experiment can mislead you.
 
 ---
 
@@ -29,13 +29,13 @@ At the boundary between shifts, we trained an external classifier on each cook�
 | True preferences supplied | Carry | 128.98 | **77.6%** |
 | True preferences supplied | Reset | 129.14 | 9.3% |
 
-The internal state and the scoreboard told two completely different stories. A probe could decode the previous partner **75% to 93%** of the time—yet carrying that memory across shifts bought almost zero extra points. Worse, even handing the cook its partner’s true preference vector didn’t help. Where the partner walked and what they picked up gave away enough on the fly that memory had nothing left to do.
+The cook’s internal state and the scoreboard told two very different stories. A probe could identify the previous partner **75% to 93%** of the time, but carrying that memory into the next shift earned almost no extra points. Even giving the cook its partner’s true preference vector didn’t help. The partner’s movements and pickups revealed enough in real time that memory had little left to contribute.
 
 ---
 
 ## 2. You can’t test memory on a job the cook can’t do
 
-Next, we tried pairing partners with complementary roles—say, one who supplies onions and another who only delivers soup. Early PPO policies struggled just to acquire both skills: against a delivery specialist, our cook would wander around holding a plate while the pots stayed empty, leaving nothing for either player to deliver. (Normalizing PPO’s advantages separately per partner type eventually unlocked the skill—jumping from 0/64 successful worlds to 37–48/64.)
+Next, we paired partners with complementary roles: for example, one cook might supply onions while the other only delivers soup. Our early PPO policies struggled to learn both sides of the job. Against a delivery specialist, our cook might wander around holding a plate while the pots stayed empty, leaving nothing for either player to deliver. Normalizing PPO’s advantages separately for each partner type eventually helped: successful worlds jumped from **0/64** to **37–48/64**.
 
 A quick pilot in a two-pot kitchen drove the lesson home. In half the worlds, partner `A` used the upper pot; in the other half, the lower pot. We tested an indexed GRU on returning to `A` with its own record retrieved, erased, or swapped for `B`’s:
 
@@ -45,13 +45,14 @@ A quick pilot in a two-pot kitchen drove the lesson home. In half the worlds, pa
 | Lower pot | **0.0** | **0.0** | **0.0** |
 | Pooled | 10.3 | 10.6 | 9.4 |
 
-Looking only at the pooled row, a small gap around 10 points might look like a subtle memory effect. The lower-pot row shows why it was meaningless: the cook scored **zero** in every condition because it hadn’t learned how to complete a lower-pot delivery in the first place.
+At first glance, the pooled row’s roughly 10-point gap might look like a small memory effect. But the lower-pot row tells a different story: the cook scored **zero** in every condition because it hadn’t learned to complete a lower-pot delivery. That gap wasn’t evidence of memory at all.
 
 ---
 
 ## 3. Wiping memory can lie
 
-Finally, we took a recurrent PPO cook that *could* handle both roles, froze its weights, and ran a clean matched-history test. Before a final shift with partner `A`, the cook played one of three histories leading into the exact same final kitchen:
+Finally, we took a recurrent PPO cook that *could* handle both roles, froze its weights, and ran a matched-history test. Before facing partner `A` in the final shift, the cook experienced one of three histories. Each led to the exact same final kitchen:
+
 * **Relevant (`A → B → A`):** it had met `A` before, then `B`, then `A` again.
 * **Unrelated (`C → B → A`):** same experience length, same intervening `B`, but it had never met `A`.
 * **Erased:** its recurrent state was wiped right before the final `A`.
@@ -62,11 +63,12 @@ On our first 64 test worlds, `A → B → A` had a tempting **+1.46-point** lead
 |---|---:|---:|---:|
 | Fresh 256-world confirmation | **25.99** | **25.85** | **21.43** |
 
-The partner-specific advantage vanished (`+0.14`, well within noise). Yet wiping memory still cost **4.56 points**.
+The partner-specific advantage disappeared: the remaining `+0.14` points was well within the noise. But wiping the cook’s memory still cost **4.56 points**.
 
-That single table taught us two things we carried through the rest of the project:
-1. **A drop on memory erasure isn’t proof of partner memory.** Unrelated history (`C → B`) gave the exact same boost as relevant history (`A → B`). The cook just performed better with a "warm" hidden state.
-2. **The agent was learning on the fly.** Just as prior work on recurrent partner modeling suggests, the cook wasn’t pulling up an old model of `A`—it was reading whoever walked in during the first 25–50 steps of the shift.
+That one table gave us two lessons we carried through the rest of the project:
+
+1. **A performance drop after erasing memory doesn’t prove the cook remembered its partner.** Unrelated history (`C → B`) gave the same boost as relevant history (`A → B`). In other words, the cook simply did better with a "warm" hidden state.
+2. **The agent was also learning on the fly.** As prior work on recurrent partner modeling would lead us to expect, the cook wasn’t retrieving an old model of `A`; it was figuring out whoever walked in during the first 25–50 steps of the shift.
 
 <details markdown="1">
 <summary>Full 256-world breakdown across all four time windows (25, 50, 100, and 200 steps)</summary>
@@ -94,7 +96,7 @@ That single table taught us two things we carried through the rest of the projec
 
 ---
 
-Before we tried fixing this inside a full 2D kitchen, we stepped back. We needed a stripped-down game where we knew *exact* answers: when memory should help, when a stale memory should hurt, and how much that information is actually worth.
+Before trying to fix this in a full 2D kitchen, we stepped back. We needed a simpler game with answers we could pin down: when memory should help, when stale memory should hurt, and how much that information is worth.
 
 ### Sources and further reading
 
