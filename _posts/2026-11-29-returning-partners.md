@@ -5,31 +5,31 @@ permalink: /blog/returning-partners/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-Think about how effortlessly humans keep track of the people we work with. Meet someone new, and within minutes you are gauging how they operate (what they prioritize, how fast they move, where they tend to get stuck) and adjusting your own behavior to match. More importantly, that model doesn’t vanish when the shift ends. If we cook together every Friday and you always take the pots, I’ll head straight for the chopping board without asking. And if we spend a month apart and you suddenly reach for the chopping board on our first shift back, I have to notice, adapt on the fly, and decide whether to update my model of you for next Friday.
+We’re constantly building small models of the people we work with. Meet someone new, and within minutes you’re noticing what they prioritize, how quickly they move, and where they tend to get stuck. You adjust your own approach accordingly. That understanding can carry from one shift to the next. If we cook together every Friday and you always take the pots, I’ll head for the chopping board without asking. But if we spend a month apart and you reach for the chopping board when we meet again, I need to notice, adapt, and decide whether to update what I expect from you next Friday.
 
-Most of multi-agent reinforcement learning (zero-shot coordination, ad hoc teamwork, meta-RL) has gotten very good at studying *first meetings*. Every episode starts with a clean slate, as if every teammate is a stranger you will never see again. Real-world collaboration isn’t like that. Whether it’s a household robot cooking with a family, a warehouse fleet, or an AI coding assistant, partners come back.
+Multi-agent reinforcement learning has become good at studying *first meetings*, through work on zero-shot coordination, ad hoc teamwork, and meta-RL. But most episodes start from a clean slate, as if every teammate were someone you’d never see again. Real collaboration is different. A household robot may cook with the same family, warehouse robots may work alongside familiar machines, and an AI coding assistant may return to the same team. Partners come back.
 
-That gap is what kicked off this project. Around the same time, [Mon-Williams et al. (2025)](https://papers.nips.cc/paper_files/paper/2025/file/0b8e8bfc40184226888e821620b216c9-Paper-Conference.pdf) showed that a recurrent Overcooked agent can implicitly learn a partner’s task speeds and adapt if those speeds switch mid-game, and in their discussion, they proposed saving and restoring that hidden state when the same partner returned. They left it as future work. I kept thinking about everything that has to happen *between* saving and restoring: after twenty shifts with other people, how does an agent know which memory still applies, and when to stop trusting it?
+That gap is what got this project started. Around the same time, [Mon-Williams et al. (2025)](https://papers.nips.cc/paper_files/paper/2025/file/0b8e8bfc40184226888e821620b216c9-Paper-Conference.pdf) showed that a recurrent Overcooked agent could learn a partner’s task speeds implicitly and adapt when those speeds changed mid-game. They also suggested saving the agent’s hidden state and restoring it when that partner returned, leaving the idea for future work. I kept coming back to what happens *in between*: after twenty shifts with other people, how does an agent know which memory still applies, and when should it stop trusting that memory?
 
-We set out to study returning partners whose habits drift over time. We quickly ran into a much more basic wall: **even if a teammate plays the exact same way every single time, how do you actually prove an agent remembers what worked with *them*?**
+We set out to study partners whose habits change over time. But first we ran into a more basic question: **even if a teammate behaves exactly the same way every time, how can we tell whether an agent remembers what worked with *them*?**
 
 ### The short version (what we found)
 
-* **Partner memory is surprisingly easy to fake.** A `431 → 31 → 429` reunion curve can be a brittle specialist doing one fixed job, and losing points when you wipe a network’s memory can just be the cost of losing a "warm" hidden state.
-* **High scores and linked memory come apart.** In a single-decision counterfactual test, RL-trained agents beat a memory-equipped baseline across a full lifetime while making almost zero use of *which* past opening went with *which* outcome, even though their own notebooks contained the exact evidence another reader needed.
-* **Even when memory works, a look-alike’s notes do most of the job.** On a fresh cast of partners, borrowing a similar-looking stranger’s notebook recovered **82%** of the benefit of a partner’s own record.
+* **It’s easy to mistake something else for partner memory.** A `431 → 31 → 429` reunion curve can come from a brittle specialist that performs one fixed job. And when a network loses points after its memory is wiped, the cause may simply be the loss of a "warm" hidden state.
+* **Strong performance does not necessarily mean an agent is using linked memories.** In a single-decision counterfactual test, RL-trained agents beat a memory-equipped baseline over a full lifetime. Yet they made almost no use of *which* past opening led to *which* outcome, even though their notebooks contained exactly the evidence another reader needed.
+* **Even when memory helps, a similar partner’s notes may do most of the work.** With a new set of partners, borrowing a look-alike stranger’s notebook recovered **82%** of the benefit of using that partner’s own record.
 
 ---
 
 ## Why human partnerships are a useful lens
 
-Cognitive science has spent decades teasing apart what people actually bring back to a reunion, and it gave us the exact controls we needed for AI agents:
+Cognitive scientists have spent decades studying what people carry from one encounter into the next. Their work gave us useful controls for testing memory in AI agents:
 
-* **Shared shorthand:** [Brennan & Clark (1996)](https://web.stanford.edu/~clark/1990s/Brennan.Clark.96.pdf) showed that people stick to descriptions they worked out with a specific partner, even when simpler words would do.
-* **Surviving an interruption:** [Galati & Brennan (2010)](https://zenodo.org/records/1034355/files/Galati%26Brennan_2010_JML.pdf) had speakers retell a cartoon to an informed listener, an uninformed listener, and back again, showing that partner-specific knowledge can survive an intervening conversation.
-* **Weighing old vs. new evidence:** [Behrens et al. (2007)](https://doi.org/10.1038/nn1954) showed that humans dynamically adjust how much they trust past experience depending on how volatile the environment is.
+* **Shared shorthand:** [Brennan & Clark (1996)](https://web.stanford.edu/~clark/1990s/Brennan.Clark.96.pdf) found that people keep using descriptions they developed with a particular partner, even when simpler words are available.
+* **Surviving an interruption:** [Galati & Brennan (2010)](https://zenodo.org/records/1034355/files/Galati%26Brennan_2010_JML.pdf) asked speakers to retell a cartoon first to an informed listener, then to an uninformed listener, and then back to the first. Their results showed that knowledge specific to a partner can survive an intervening conversation.
+* **Weighing old and new evidence:** [Behrens et al. (2007)](https://doi.org/10.1038/nn1954) showed that people adjust how much they trust past experience based on how much the environment changes.
 
-And [Wilkes-Gibbs & Clark (1992)](https://web.stanford.edu/~clark/1990s/Wilkes-Gibbs.Clark.92.pdf) gave us our favorite warning about misreading a reunion. After a pair worked out names for abstract shapes, they swapped in a replacement whose prior access varied:
+[Wilkes-Gibbs & Clark (1992)](https://web.stanford.edu/~clark/1990s/Wilkes-Gibbs.Clark.92.pdf) offer a useful warning about how easy it is to misread a reunion. After one pair agreed on names for abstract shapes, the researchers introduced replacement listeners with different levels of prior information:
 
 | What the replacement had experienced | Mean time on first trial together |
 |---|---:|
@@ -38,13 +38,13 @@ And [Wilkes-Gibbs & Clark (1992)](https://web.stanford.edu/~clark/1990s/Wilkes-G
 | Heard the conversation without seeing the figures | **217 s** |
 | Came in fresh | **196 s** |
 
-All four rows are *replacements*, yet a silent observer nearly matched an original partner. Separating what belongs to a *specific partnership* from what any well-informed bystander could pick up is the thread running through this entire series.
+Every row shows a *replacement*, yet even a silent observer came close to matching the original partner. That result captures the question running through this series: what comes from a *specific partnership*, and what could any well-informed observer pick up?
 
 ---
 
 ## How to read this series
 
-You can read straight through from the first kitchens to the open questions, or jump straight to the section you care about most.
+You can follow the series from the first kitchen experiments through the open questions, or jump to whichever section interests you most.
 
 ### Section 1: Why Partner Memory Is Easy to Fake
 1. [**Before the drift test, could both cooks do the job?**](/blog/returning-partners/first-kitchens/): Why you can’t test memory until the team can actually deliver a dish, and how wiping memory can fool you.
