@@ -5,48 +5,51 @@ permalink: /blog/returning-partners/who-works-fridays/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-There are two very different things you can learn from a month of Friday shifts.
+A month of Friday shifts can teach you two different things.
 
-One is **the roster**: *who* tends to show up on Fridays. The other is **a personal record**: *the last time you and I worked together, things went much better when I handled deliveries.*
+First, there’s **the roster**: *who* tends to show up on Fridays. Then there’s **the history between us**: *the last time we worked together, things went better when I handled deliveries.*
 
-The tricky part is that simply knowing the roster can boost a cook’s score without it remembering a single useful detail about what actually happened on your last shift.
+The challenge is that knowing the roster can improve a cook’s score even if it remembers nothing about what happened during your last shift together.
 
 ---
 
 ## 1. Knowing the roster is a huge shortcut
 
-We saw how much the roster matters as soon as we scaled up our learned partners. On the simple layout, we trained 40 independent IPPO self-play pairs (39 qualified). A classifier reading the cook’s observations could name the partner out of all 39 only **35%** of the time by step 100. Narrow the candidate pool to just the **three regulars** in that lifetime, and it identified them in a median of **52 steps**.
+The roster mattered as soon as we scaled up to more learned partners. On the simple layout, we trained 40 independent IPPO self-play pairs, 39 of which qualified. By step 100, a classifier using the cook’s observations identified the correct partner among all 39 pairs only **35%** of the time. But when we limited the candidates to the **three regulars** in that lifetime, it identified the partner in a median of **52 steps**.
 
-Knowing who *might* walk through the door completely changes how much you can infer from the exact same kitchen. That is why type-based policy selection, like `PLASTIC-Policy` ([Barrett et al., 2017](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/AIJ16-Barrett.pdf)), is such a serious alternative explanation for apparent partner memory.
+Knowing who *might* walk through the door changes what you can infer from the same kitchen. That makes type-based policy selection, such as `PLASTIC-Policy` ([Barrett et al., 2017](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/AIJ16-Barrett.pdf)), an important alternative explanation for apparent partner memory.
 
-When we tested this directly by mixing a small circle of regulars with one-off strangers:
-* **Being told the roster** bought **+20.3 points per game** over treating all candidates as equally likely.
-* **Learning the roster from play** bought **+10.5 points** (and three newly fitted models gained **+15.5 to +18.8 points** on returns after an intervening partner).
+To test this directly, we mixed a small group of regular partners with one-time visitors:
 
-Still, none of those roster models cleared our bar across the *entire* schedule, because a strong prior about regulars can easily misfire when a stranger walks in.
+* **Knowing the roster in advance** added **20.3 points per game** compared with treating all candidates as equally likely.
+* **Learning the roster from play** added **10.5 points**. Three newly fitted models gained **15.5 to 18.8 points** on returns after an intervening partner.
 
----
-
-## 2. The pivot: freezing skills into a menu of 10
-
-To give the cook something genuinely personal to remember (beyond just who usually works Fridays), we changed the task.
-
-We froze **10 pre-trained cooking policies** into a fixed menu. Now every shift followed a clean rhythm:
-1. A fixed policy plays the first **50 steps**, giving every candidate response the exact same opening.
-2. The cook picks **one of the 10 menu policies** to finish the remaining 350 steps.
-3. The cook logs `(opening, chosen response, whole-game score)` in its notebook.
-
-The cook only ever sees the score of the response it actually picked. We, as evaluators, can play out *all ten* endings from that exact same opening.
-
-*(One honest constraint upfront: the menu itself wasn't magic. Played from step zero, it only contained a policy that cleared our competence bar for **3 of 10** fresh partners, one by just 1.7 points. A cook can pick the best option on its menu and still be a mediocre teammate.)*
+Still, none of the roster models met our threshold across the *full* schedule. A strong prior about regulars can lead the cook astray when a stranger walks in.
 
 ---
 
-## 3. What is one ordinary shift actually worth?
+## 2. A new setup: choosing from 10 fixed policies
 
-Before asking a cook to recognize anyone on its own, we priced what an ordinary shift leaves behind when the evaluator *hands* the cook the right link:
-* **After a single ordinary shift:** The cook played one game with each of three partners, then one regular returned on shift 4. Just pointing out which earlier note belonged to that regular earned **+12.0 points** over reading today’s opening alone. Even one ordinary shift left something worth finding.
-* **Over repeated reunions:** Playing a simpler schedule of repeated meetings with one partner (no interruptions, evaluator supplying the link) showed how fast that ordinary record compounds:
+To test whether a cook could remember something specific about a partner, rather than just who usually works Fridays, we changed the task.
+
+We fixed a menu of **10 pre-trained cooking policies**. Each shift then followed the same sequence:
+
+1. A fixed policy played the first **50 steps**, giving every candidate response the same opening.
+2. The cook chose **one of the 10 policies** to play the remaining 350 steps.
+3. The cook recorded `(opening, chosen response, whole-game score)` in a notebook.
+
+The cook saw only the score from the response it chose. As evaluators, we could play out *all 10* possible endings from the same opening.
+
+*(One important limitation: the menu was not enough on its own. Starting from step zero, it included a policy that met our competence threshold for only **3 of 10** new partners. For one of those partners, it cleared the threshold by just 1.7 points. Even the best choice from the menu could still make for a mediocre teammate.)*
+
+---
+
+## 3. What can one ordinary shift teach the cook?
+
+Before testing whether a cook could recognize a partner on its own, we measured what it could learn from an ordinary shift when the evaluator *supplied* the correct link:
+
+* **After one ordinary shift:** The cook played one game with each of three partners, then one regular returned for shift 4. When the evaluator identified which earlier note belonged to that partner, the cook scored **12.0 points more** than it did using only the current opening. Even one shift left useful information behind.
+* **Over repeated reunions:** In a simpler schedule, the cook met the same partner repeatedly, with no interruptions and the evaluator supplying the link. This showed how the value of those records grew over time:
 
 | What the cook could consult | 1st meeting | 5th | 10th | 20th |
 |---|---:|---:|---:|---:|
@@ -54,21 +57,21 @@ Before asking a cook to recognize anyone on its own, we priced what an ordinary 
 | Today’s opening alone | 11.7 | 11.9 | 14.2 | 13.1 |
 | Another partner’s games | 11.7 | 5.3 | 1.1 | −2.7 |
 
-*(We also wondered if knowing you’d see someone again would make it worth sacrificing points early to explore an unfamiliar response. Every exploration rule we tested (bonuses, noise) tied or lost to ordinary play, dropping 4–5 points per game on a fresh cast. A bad shift already gave the cook plenty of reason to try something else next time.)*
+*(We also tested whether expecting to see a partner again made it worthwhile to sacrifice points early while exploring an unfamiliar response. None of the exploration rules we tried, including bonuses and noise, outperformed ordinary play. They lost 4–5 points per game with a new group of partners. A poor result already gave the cook a reason to try a different response next time.)*
 
 ---
 
-## 4. Taking the name tags away
+## 4. Removing the name tags
 
-Finally, we took the evaluator’s help away. Three regulars returned ten times each, strangers came once, and nobody wore a name tag.
+Finally, we removed the evaluator’s help. Three regular partners returned ten times each, while one-time visitors appeared once. The cook had no name tags to identify anyone.
 
-On a fresh group of nine qualified partners, a hand-built rule that weighted past outcomes by **opening similarity** scored **+16.4 points above pooled history** on late returns.
+On a new group of nine qualified partners, a hand-built rule weighted past outcomes by how similar the openings were. On later returns, it scored **16.4 points more** than a model that pooled all past outcomes.
 
-We now had a clean setup where matching past openings to past outcomes genuinely paid off. The next question was the big one: **when we train an actual RL or supervised agent in this exact setup, does it use those connections, or does it cheat?**
+We now had a setup where matching past openings with their outcomes improved performance. The next question was **whether an RL or supervised agent, trained in this setting, would learn those connections or rely on a shortcut.**
 
 ### Sources and experiment records
 
-For type-based policy reuse, see [Barrett et al., Making friends on the fly](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/AIJ16-Barrett.pdf). Full reunion curves and training details are in [all reunion curves (CSV)](/assets/returning-partners/tables/all-reunion-curves.csv) and [Notebook training recipes and results by seed](/blog/returning-partners/record-and-retrieval-tables/).
+For type-based policy reuse, see [Barrett et al., "Making Friends on the Fly."](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/AIJ16-Barrett.pdf) Full reunion curves and training details are available in ["All Reunion Curves" (CSV)](/assets/returning-partners/tables/all-reunion-curves.csv) and ["Notebook Training Recipes and Results by Seed."](/blog/returning-partners/record-and-retrieval-tables/)
 
 ---
 
