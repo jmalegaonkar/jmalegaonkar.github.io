@@ -5,59 +5,61 @@ permalink: /blog/returning-partners/before-the-kitchen/
 # password: "partners"  # uncomment to turn the password box back on
 ---
 
-In the first version of this project, we took the easiest shortcut we could: **we gave every teammate a name tag.**
+In the first version of this project, we made one simplifying assumption: **the agent always knew which teammate had walked in.**
 
-If the agent already knows *who* walked in, the problem boils down to something clean and concrete: **how much should you trust your memory of them?** If a teammate has been rock-solid for a month, you should probably act on what you remember. If they change their mind every other shift, blindly trusting yesterday’s habit is a great way to burn dinner.
+If the agent knows *who* has walked in, we can ask a focused question: **how much should it trust what it remembers about them?** If a teammate has been consistent for a month, acting on that history makes sense. If their habits change from shift to shift, relying on yesterday’s behavior could leave dinner unfinished.
 
-To put real numbers on that trade-off, we stepped out of the full 2D kitchen and built a few stripped-down games where we could calculate the exact value of a memory.
+To measure that trade-off, we stepped away from the full 2D kitchen and built simpler games where we could calculate the value of memory directly.
 
 ---
 
 ## 1. Two people with the exact same last shift
 
-Imagine a simple game where a partner tends to play left or right, and matching them earns points. When they walk back in, you can either commit immediately or pay a small cost to watch one play first.
+Imagine a simple game in which a partner tends to choose left or right, and you earn points for matching them. When they return, you can commit to a choice right away or pay a small cost to watch them play once first.
 
 Now suppose two familiar teammates return, and their *most recent* shift gave you the exact same evidence. The only difference is their older history: one has been steady for weeks, while the other constantly switches sides.
 
-We held the latest visit fixed and **swapped the preceding 31 visits** between the two partners. With genuine histories, a decision rule using a learned model of the partner’s habits almost always paid to double-check the volatile teammate and trusted the steady one. Swapping their older histories completely flipped those choices, making the genuine history worth about **4 points per return** on those matched pairs.
+We kept the latest visit the same and **swapped the preceding 31 visits** between the partners. Given their actual histories, a decision rule based on a learned model of each partner’s habits usually paid to double-check the volatile teammate and trusted the steady one. When we swapped the older histories, those choices flipped. On these matched pairs, using the genuine history was worth about **4 points per return**.
 
 ---
 
 ## 2. When stale memory is worse than forgetting
 
-Next, we let habits drift while you were off working with other people. Every time *anyone* finished a shift, everyone else’s preference could take a small random step, so a longer absence meant a staler memory.
+Next, we let partners’ habits drift while the agent worked with other people. Each time *someone* finished a shift, everyone else’s preferences could shift slightly at random. The longer a partner was away, the staler the agent’s memory could become.
 
-In a volatile setting with 32 visits per partner (scoring the first five blind rounds):
-* A **drift-blind** model that assumed nobody ever changed scored **0.87 points below** starting fresh.
-* A **drift-aware** model scored **1.20 points above** starting fresh.
+In a volatile setting, each partner appeared 32 times. We scored the first five rounds after each return, before the agent could observe the partner’s choices:
 
-Stale memory really can be worse than amnesia. But a separate, steadier three-person game gave us a sharp warning about reading too much into headline scores. There, an RL agent with a separate memory per person captured **99.8%** of the exact reference model’s gain over starting fresh. Impressive, until we checked a much simpler reference that assumed *one common drift rate for everyone*, which already captured **98.8%**. From the score alone, it would have been easy to credit the learner with figuring out who was fickle, when simply remembering each person’s last side explained almost everything.
+* A model that **assumed habits never changed** scored **0.87 points less** than an agent starting fresh.
+* A model that **accounted for drift** scored **1.20 points more** than an agent starting fresh.
+
+Stale memory really can be worse than starting fresh. But a separate, more stable three-person game warned us not to read too much into headline scores. An RL agent with a separate memory for each person captured **99.8%** of the exact reference model’s gain over starting fresh. That sounds impressive, until you compare it with a much simpler reference model. It assumed *the same drift rate for everyone* and still captured **98.8%** of the gain. The score alone might suggest that the agent had learned who was fickle. In fact, simply remembering each person’s last choice explained almost all of the improvement.
 
 ---
 
 ## 3. Bringing the trade-off back to a small kitchen
 
-When we put a learned preference model back into a working kitchen (where a partner preferred handing off on one side), the exact same tension showed up in real dishes. Across 64 lifetimes, carrying the record instead of erasing it:
+We then put a learned preference model back into a working kitchen, where a partner preferred handoffs on one side. The same trade-off showed up in the scores. Across 64 lifetimes, keeping the partner record rather than erasing it:
+
 * **Gained +3.5 points** per return when the partner hadn’t changed.
 * **Cost −5.6 points** per return when they had.
 
-Then we added one more realistic option and watched the economics flip. In a kitchen where a partner used a private signal to indicate an order, we let the cook spend a little time **asking for clarification**. On a ten-point scale, modeling how the signal’s meaning might drift earned just **+0.08** (95% CI `−0.01` to `+0.16`). Simply letting the cook *ask* earned **+0.98**.
+Then we added a more realistic option: **asking for clarification**. In this kitchen, a partner used a private signal to indicate an order, and the cook could spend a little time checking what it meant. On a ten-point scale, modeling possible changes in the signal’s meaning earned **+0.08** (95% CI `−0.01` to `+0.16`). Letting the cook *ask* earned **+0.98**.
 
-Sometimes the smartest response to an uncertain teammate isn’t a fancier Bayesian filter. It’s just asking what they meant.
+Sometimes the best response to uncertainty is not a more sophisticated Bayesian filter. It is simply asking what your teammate meant.
 
 ---
 
 ## Why we paused drift
 
-At this point, we had six different ambitions tangled into one project: **reusing** a past habit, **associating** it with the right person, **accumulating** evidence across visits, **revising** a belief when someone changed, **preserving** everything else, and **transferring** to new crews.
+By this point, we had six goals tangled together: **reuse** a past habit, **connect** it to the right person, **gather** evidence across visits, **update** beliefs when someone changed, **preserve** what stayed the same, and **transfer** what we learned to new teams.
 
-Worse, the rate at which partners drifted was a number *we* were making up. What realistic drift rate could we actually defend?
+There was another problem: we had chosen the rate of partner drift *ourselves*. What rate of change could we realistically justify?
 
-So we made a clean cut: **freeze the partners’ habits.** Instead of guessing how fast people change, we could test a much simpler moment: suppose `A` usually works with you, `B` covers a single shift, and then `A` walks back in. Even if nobody changes at all, what survives that one interruption?
+So we narrowed the question and **held partners’ habits fixed.** Rather than guess how quickly people change, we could study a simpler case: `A` usually works with you, `B` covers one shift, and then `A` returns. If nobody’s habits changed, what would the agent still remember after that interruption?
 
 ### Sources and experiment records
 
-For the human volatility result behind our steady and changeable partners, see [Behrens et al. (2007), Learning the Value of Information in an Uncertain World](https://doi.org/10.1038/nn1954). The matched-pair controls, fitted-belief runs, and live-kitchen results are collected in [September methods and tables](/blog/returning-partners/september-october-tables/).
+The human volatility result that informed our steady and changeable partners comes from [Behrens et al. (2007), "Learning the Value of Information in an Uncertain World"](https://doi.org/10.1038/nn1954). The matched-pair controls, fitted-belief runs, and live-kitchen results are documented in the [September methods and tables](/blog/returning-partners/september-october-tables/).
 
 ---
 
